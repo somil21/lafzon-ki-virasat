@@ -1,0 +1,32 @@
+{
+  "page_name": "Lafzon Ki Virasat",
+  "page_name_hi": "लफ़्ज़ों की विरासत",
+  "handle": "@lafzon.ki.virasat",
+  "brand_hashtag": "lafzonkivirasat",
+  "tagline": "Ghalib se Kabir tak · Roz ek sher, matlab ke saath",
+  "schedule_line": "Har shaam 6 baje",
+  "cta_on_video": "Save karo • Kisi apne ko bhejo",
+  "post_time_ist": "18:00",
+  "posts_per_run": 1,
+  "platforms": {
+    "instagram": true,
+    "facebook": true,
+    "youtube": true
+  },
+  "stories": {
+    "instagram": true,
+    "facebook": true
+  },
+  "audio_name": "{raga} tanpura · {page_name}",
+  "label_ai_art": true,
+  "youtube_mode": "make",
+  "youtube_privacy": "public",
+  "youtube_category_id": "22",
+  "_notes": {
+    "post_time_ist": "Posts go live at this time (24-hour, India time). The workflow starts ~1 hour earlier to render and upload.",
+    "youtube_mode": "\"make\" = free automatic upload through Make.com (see README). \"api\" = direct upload, only after Google approves your API audit.",
+    "stories": "Each day the Reel also goes up as a Story on Instagram and Facebook at the same time. YouTube has no Stories.",
+    "audio_name": "Name shown for the Reel's music on Instagram. {raga} becomes e.g. Raag Yaman.",
+    "label_ai_art": "Adds Meta's 'AI info' label to posts that use your AI-made paintings."
+  }
+}
