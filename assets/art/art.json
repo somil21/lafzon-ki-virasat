@@ -1,0 +1,18 @@
+{
+  "_how_to": "Each painting is used as the background for the moods listed. 'focus' = points to zoom on, as [x%, y%, label] of the image; every post picks one, so the same painting looks different from post to post. Add a new painting: put the .jpg/.png in this folder and add an entry.",
+  "art": [
+    {
+      "file": "mehfil-e-ishq.jpg",
+      "title": "Moonlit mehfil (made in ChatGPT)",
+      "moods": ["ishq", "husn", "shokhi", "intezaar", "yaad", "tanhai"],
+      "focus": [
+        [24, 47, "her"],
+        [74, 44, "him"],
+        [50, 50, "both"],
+        [78, 12, "moon and dome"],
+        [62, 34, "arch"],
+        [30, 22, "flowers"]
+      ]
+    }
+  ]
+}
