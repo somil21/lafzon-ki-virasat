@@ -129,7 +129,7 @@ def pick_art(item: dict):
     pieces = [a for a in load_art() if item["mood"] in a.get("moods", [])]
     if not pieces:
         return None
-    rng = _rng(item["id"] + "art")
+    rng = _rng(item.get("seed", item["id"]) + "art")
     art = rng.choice(pieces)
     fx, fy, _label = rng.choice(art["focus"])
     return {"path": ART_DIR / art["file"], "fx": fx, "fy": fy}
@@ -334,8 +334,9 @@ window.__fit = () => {
 def build_html(item: dict, poet: dict, cfg: dict, fmt: str = "reel", extra_hold: float = 0.0) -> tuple[str, dict]:
     art = pick_art(item)
     theme = "tasveer" if art else MOOD_THEME.get(item["mood"], "kagaz")
-    rng = _rng(item["id"] + fmt)
-    var = _rng(item["id"])                      # same look across formats of one item
+    seed = item.get("seed", item["id"])        # a recycled post gets a new seed, so a new look
+    rng = _rng(seed + fmt)
+    var = _rng(seed)                           # same look across formats of one item
     t = THEMES[theme]
     pal = var.choice(t["palettes"])
     font, weight = var.choice(t["fonts"])

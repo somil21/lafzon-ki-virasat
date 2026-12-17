@@ -1,360 +1,2821 @@
 {
-  "_note": "Only poets whose work is out of copyright (died long ago, poems published before 1929). Meanings and glossaries are original to this channel. Add new entries at the end; ids must be unique.",
-  "poets": {
-    "ghalib": {"en": "Mirza Ghalib", "hi": "मिर्ज़ा ग़ालिब", "years": "1797–1869", "died": 1869, "tag": "ghalib"},
-    "mir": {"en": "Mir Taqi Mir", "hi": "मीर तक़ी मीर", "years": "1723–1810", "died": 1810, "tag": "mirtaqimir"},
-    "dagh": {"en": "Daagh Dehlvi", "hi": "दाग़ देहलवी", "years": "1831–1905", "died": 1905, "tag": "daaghdehlvi"},
-    "momin": {"en": "Momin Khan Momin", "hi": "मोमिन ख़ाँ मोमिन", "years": "1800–1852", "died": 1852, "tag": "momin"},
-    "zauq": {"en": "Sheikh Ibrahim Zauq", "hi": "शेख़ इब्राहीम ज़ौक़", "years": "1790–1854", "died": 1854, "tag": "zauq"},
-    "zafar": {"en": "Bahadur Shah Zafar", "hi": "बहादुर शाह ज़फ़र", "years": "1775–1862", "died": 1862, "tag": "bahadurshahzafar"},
-    "amir": {"en": "Ameer Minai", "hi": "अमीर मीनाई", "years": "1829–1900", "died": 1900, "tag": "ameerminai"},
-    "akbar": {"en": "Akbar Allahabadi", "hi": "अकबर इलाहाबादी", "years": "1846–1921", "died": 1921, "tag": "akbarallahabadi"},
-    "nazeer": {"en": "Nazeer Akbarabadi", "hi": "नज़ीर अकबराबादी", "years": "1735–1830", "died": 1830, "tag": "nazeerakbarabadi"},
-    "iqbal": {"en": "Allama Iqbal", "hi": "अल्लामा इक़बाल", "years": "1877–1938", "died": 1938, "tag": "allamaiqbal"},
-    "kabir": {"en": "Sant Kabir", "hi": "संत कबीर", "years": "15वीं सदी", "died": 1518, "tag": "kabirdohe"},
-    "rahim": {"en": "Abdul Rahim Khan-i-Khanan", "hi": "रहीम", "years": "1556–1627", "died": 1627, "tag": "rahimkedohe"}
+ "_note": "Only poets whose work is out of copyright (died long ago, poems published before 1929). Meanings and glossaries are original to this channel. Add new entries at the end; ids must be unique.",
+ "poets": {
+  "ghalib": {
+   "en": "Mirza Ghalib",
+   "hi": "मिर्ज़ा ग़ालिब",
+   "years": "1797–1869",
+   "died": 1869,
+   "tag": "ghalib"
   },
-  "items": [
-    {"id": "ghalib-001", "poet": "ghalib", "form": "sher", "mood": "zindagi",
-     "hi": ["हज़ारों ख़्वाहिशें ऐसी कि हर ख़्वाहिश पे दम निकले", "बहुत निकले मिरे अरमान लेकिन फिर भी कम निकले"],
-     "roman": ["Hazaaron khwahishen aisi ki har khwahish pe dam nikle", "Bahut nikle mere armaan lekin phir bhi kam nikle"],
-     "meaning": "Itni khwahishen hain ki har ek pe jaan nikal jaaye. Bahut se armaan poore bhi hue, phir bhi dil ko kam hi lage — chahat kabhi khatm nahi hoti.",
-     "glossary": [["ख़्वाहिश", "khwahish", "ichha, wish"], ["दम निकलना", "dam nikalna", "jaan nikal jaana"], ["अरमान", "armaan", "dil ki tamanna"]]},
-
-    {"id": "kabir-001", "poet": "kabir", "form": "doha", "mood": "naseehat",
-     "hi": ["बुरा जो देखन मैं चला, बुरा न मिलिया कोय", "जो दिल खोजा आपना, मुझ-सा बुरा न कोय"],
-     "roman": ["Bura jo dekhan main chala, bura na miliya koy", "Jo dil khoja aapna, mujh-sa bura na koy"],
-     "meaning": "Duniya mein bura insaan dhoondhne nikla to koi na mila. Apne dil mein jhaanka to samjha — mujhse bura koi nahi.",
-     "glossary": [["देखन", "dekhan", "dekhne"], ["आपना", "aapna", "apna"], ["कोय", "koy", "koi"]]},
-
-    {"id": "mir-001", "poet": "mir", "form": "sher", "mood": "ishq",
-     "hi": ["पत्ता पत्ता बूटा बूटा हाल हमारा जाने है", "जाने न जाने गुल ही न जाने बाग़ तो सारा जाने है"],
-     "roman": ["Patta patta boota boota haal hamaara jaane hai", "Jaane na jaane gul hi na jaane baagh to saara jaane hai"],
-     "meaning": "Baag ka har patta, har paudha mera haal jaanta hai. Bas woh ek phool — mehboob — hi anjaan hai, baaki saara baag jaanta hai.",
-     "glossary": [["बूटा", "boota", "chhota paudha"], ["गुल", "gul", "phool (yahan: mehboob)"]]},
-
-    {"id": "ghalib-002", "poet": "ghalib", "form": "sher", "mood": "dard",
-     "hi": ["दिल-ए-नादाँ तुझे हुआ क्या है", "आख़िर इस दर्द की दवा क्या है"],
-     "roman": ["Dil-e-naadaan tujhe hua kya hai", "Aakhir is dard ki dawa kya hai"],
-     "meaning": "Ae naasamajh dil, aakhir tujhe hua kya hai? Is dard ka koi ilaaj bhi hai ya nahi?",
-     "glossary": [["नादाँ", "naadaan", "naasamajh, bhola"], ["दवा", "dawa", "ilaaj"]]},
-
-    {"id": "momin-001", "poet": "momin", "form": "sher", "mood": "tanhai",
-     "hi": ["तुम मिरे पास होते हो गोया", "जब कोई दूसरा नहीं होता"],
-     "roman": ["Tum mere paas hote ho goya", "Jab koi doosra nahin hota"],
-     "meaning": "Jab koi aur paas nahi hota, tab lagta hai jaise tum mere paas ho. Kehte hain Ghalib bhi is sher ke deewane the.",
-     "glossary": [["गोया", "goya", "jaise, maano"]]},
-
-    {"id": "ghalib-003", "poet": "ghalib", "form": "sher", "mood": "ishq",
-     "hi": ["इश्क़ ने 'ग़ालिब' निकम्मा कर दिया", "वर्ना हम भी आदमी थे काम के"],
-     "roman": ["Ishq ne 'Ghalib' nikamma kar diya", "Warna hum bhi aadmi the kaam ke"],
-     "meaning": "Mohabbat ne humein kisi kaam ka nahi chhoda, warna hum bhi kabhi kaam ke aadmi hua karte the. Muskaan ke saath gehri baat.",
-     "glossary": [["निकम्मा", "nikamma", "bekaar"], ["वर्ना", "warna", "nahi to"]]},
-
-    {"id": "rahim-001", "poet": "rahim", "form": "doha", "mood": "dosti",
-     "hi": ["रहिमन धागा प्रेम का, मत तोड़ो चटकाय", "टूटे से फिर ना जुड़े, जुड़े गाँठ परि जाय"],
-     "roman": ["Rahiman dhaaga prem ka, mat todo chatkaay", "Toote se phir na jude, jude gaanth pari jaay"],
-     "meaning": "Prem ka dhaaga jhatke se mat todo. Toota to judta nahi, aur jud bhi jaaye to beech mein gaanth reh jaati hai.",
-     "glossary": [["चटकाय", "chatkaay", "jhatke se"], ["गाँठ", "gaanth", "gaanth, knot"]]},
-
-    {"id": "ghalib-004", "poet": "ghalib", "form": "sher", "mood": "ruhaniyat",
-     "hi": ["हम को मालूम है जन्नत की हक़ीक़त लेकिन", "दिल के ख़ुश रखने को 'ग़ालिब' ये ख़याल अच्छा है"],
-     "roman": ["Hum ko maaloom hai jannat ki haqeeqat lekin", "Dil ke khush rakhne ko 'Ghalib' ye khayaal achha hai"],
-     "meaning": "Jannat ki asliyat hum jaante hain, phir bhi dil behlaane ke liye ye khayaal bura nahi.",
-     "glossary": [["हक़ीक़त", "haqeeqat", "asliyat, sach"], ["जन्नत", "jannat", "swarg"]]},
-
-    {"id": "dagh-001", "poet": "dagh", "form": "sher", "mood": "intezaar",
-     "hi": ["ग़ज़ब किया तिरे वादे पे ए'तिबार किया", "तमाम रात क़यामत का इंतिज़ार किया"],
-     "roman": ["Ghazab kiya tere waade pe aitbaar kiya", "Tamaam raat qayaamat ka intezaar kiya"],
-     "meaning": "Badi galti ho gayi jo tere vaade pe bharosa kiya — saari raat aise intezaar kiya jaise qayaamat aane wali ho.",
-     "glossary": [["ग़ज़ब", "ghazab", "anarth, badi galti"], ["ए'तिबार", "aitbaar", "bharosa"], ["क़यामत", "qayaamat", "pralay ka din"]]},
-
-    {"id": "ghalib-005", "poet": "ghalib", "form": "sher", "mood": "intezaar",
-     "hi": ["ये न थी हमारी क़िस्मत कि विसाल-ए-यार होता", "अगर और जीते रहते यही इंतिज़ार होता"],
-     "roman": ["Ye na thi hamaari qismat ki visaal-e-yaar hota", "Agar aur jeete rehte yahi intezaar hota"],
-     "meaning": "Mehboob se milna humari kismat mein tha hi nahi. Aur jeete, to bas yahi intezaar chalta rehta.",
-     "glossary": [["विसाल-ए-यार", "visaal-e-yaar", "mehboob se milan"]]},
-
-    {"id": "mir-002", "poet": "mir", "form": "sher", "mood": "husn",
-     "hi": ["नाज़ुकी उस के लब की क्या कहिए", "पंखुड़ी इक गुलाब की सी है"],
-     "roman": ["Naazuki us ke lab ki kya kahiye", "Pankhudi ik gulaab ki si hai"],
-     "meaning": "Uske honthon ki nazakat ka kya kehna — jaise gulaab ki ek pankhudi ho.",
-     "glossary": [["नाज़ुकी", "naazuki", "komalta"], ["लब", "lab", "honth"]]},
-
-    {"id": "kabir-002", "poet": "kabir", "form": "doha", "mood": "naseehat",
-     "hi": ["काल करे सो आज कर, आज करे सो अब", "पल में परलय होएगी, बहुरि करेगा कब"],
-     "roman": ["Kaal kare so aaj kar, aaj kare so ab", "Pal mein parlay hoyegi, bahuri karega kab"],
-     "meaning": "Jo kal karna hai woh aaj karo, jo aaj karna hai woh abhi. Pal bhar mein sab badal sakta hai — phir kab karoge?",
-     "glossary": [["परलय", "parlay", "pralay, tabaahi"], ["बहुरि", "bahuri", "phir"]]},
-
-    {"id": "ghalib-006", "poet": "ghalib", "form": "sher", "mood": "ishq",
-     "hi": ["उन के देखे से जो आ जाती है मुँह पर रौनक़", "वो समझते हैं कि बीमार का हाल अच्छा है"],
-     "roman": ["Un ke dekhe se jo aa jaati hai munh par raunaq", "Wo samajhte hain ki beemaar ka haal achha hai"],
-     "meaning": "Unhe dekhte hi chehre pe jo chamak aa jaati hai, usse woh samajhte hain ki beemaar theek ho gaya. Asal ilaaj to woh khud hain.",
-     "glossary": [["रौनक़", "raunaq", "chamak, taazgi"]]},
-
-    {"id": "zauq-001", "poet": "zauq", "form": "sher", "mood": "zindagi",
-     "hi": ["लाई हयात आए क़ज़ा ले चली चले", "अपनी ख़ुशी न आए न अपनी ख़ुशी चले"],
-     "roman": ["Laayi hayaat aaye qaza le chali chale", "Apni khushi na aaye na apni khushi chale"],
-     "meaning": "Zindagi laayi to aa gaye, maut le chali to chal diye. Na apni marzi se aaye, na apni marzi se ja rahe hain.",
-     "glossary": [["हयात", "hayaat", "zindagi"], ["क़ज़ा", "qaza", "maut"]]},
-
-    {"id": "ghalib-007", "poet": "ghalib", "form": "sher", "mood": "ishq",
-     "hi": ["इश्क़ पर ज़ोर नहीं है ये वो आतिश 'ग़ालिब'", "कि लगाए न लगे और बुझाए न बने"],
-     "roman": ["Ishq par zor nahin hai ye wo aatish 'Ghalib'", "Ki lagaaye na lage aur bujhaaye na bane"],
-     "meaning": "Mohabbat pe kisi ka bas nahi chalta. Ye aisi aag hai jo chaaho to lagti nahi, aur lag jaaye to bujhti nahi.",
-     "glossary": [["आतिश", "aatish", "aag"], ["ज़ोर", "zor", "bas, control"]]},
-
-    {"id": "amir-001", "poet": "amir", "form": "sher", "mood": "husn",
-     "hi": ["सरकती जाए है रुख़ से नक़ाब आहिस्ता आहिस्ता", "निकलता आ रहा है आफ़ताब आहिस्ता आहिस्ता"],
-     "roman": ["Sarakti jaaye hai rukh se naqaab aahista aahista", "Nikalta aa raha hai aaftaab aahista aahista"],
-     "meaning": "Chehre se naqaab dheere dheere sarak raha hai — jaise dheere dheere suraj nikal raha ho.",
-     "glossary": [["रुख़", "rukh", "chehra"], ["आफ़ताब", "aaftaab", "suraj"], ["आहिस्ता", "aahista", "dheere"]]},
-
-    {"id": "ghalib-008", "poet": "ghalib", "form": "sher", "mood": "dard",
-     "hi": ["कोई उम्मीद बर नहीं आती", "कोई सूरत नज़र नहीं आती"],
-     "roman": ["Koi ummeed bar nahin aati", "Koi soorat nazar nahin aati"],
-     "meaning": "Koi bhi ummeed poori nahi hoti, aur koi raasta dikhai nahi deta.",
-     "glossary": [["बर आना", "bar aana", "poora hona"], ["सूरत", "soorat", "raasta, tareeqa"]]},
-
-    {"id": "ghalib-009", "poet": "ghalib", "form": "sher", "mood": "zindagi",
-     "hi": ["मौत का एक दिन मुअय्यन है", "नींद क्यूँ रात भर नहीं आती"],
-     "roman": ["Maut ka ek din muayyan hai", "Neend kyun raat bhar nahin aati"],
-     "meaning": "Maut ka din to pehle se tay hai — phir uski fikr mein raat bhar neend kyun nahi aati?",
-     "glossary": [["मुअय्यन", "muayyan", "tay, fixed"]]},
-
-    {"id": "iqbal-001", "poet": "iqbal", "form": "sher", "mood": "watan",
-     "hi": ["मज़हब नहीं सिखाता आपस में बैर रखना", "हिंदी हैं हम वतन है हिन्दोस्ताँ हमारा"],
-     "roman": ["Mazhab nahin sikhaata aapas mein bair rakhna", "Hindi hain hum watan hai Hindostaan hamaara"],
-     "meaning": "Koi dharm aapas mein dushmani rakhna nahi sikhata. Hum sab Hindi hain, aur humara watan Hindustan hai.",
-     "glossary": [["मज़हब", "mazhab", "dharm"], ["बैर", "bair", "dushmani"]]},
-
-    {"id": "mir-003", "poet": "mir", "form": "sher", "mood": "ishq",
-     "hi": ["राह-ए-दूर-ए-इश्क़ में रोता है क्या", "आगे आगे देखिए होता है क्या"],
-     "roman": ["Raah-e-door-e-ishq mein rota hai kya", "Aage aage dekhiye hota hai kya"],
-     "meaning": "Ishq ka safar to abhi bahut lamba hai, abhi se kyun ro rahe ho? Aage aage dekho kya kya hota hai.",
-     "glossary": [["राह-ए-दूर", "raah-e-door", "lambi raah"]]},
-
-    {"id": "ghalib-010", "poet": "ghalib", "form": "sher", "mood": "adab",
-     "hi": ["हैं और भी दुनिया में सुख़न-वर बहुत अच्छे", "कहते हैं कि 'ग़ालिब' का है अंदाज़-ए-बयाँ और"],
-     "roman": ["Hain aur bhi duniya mein sukhan-war bahut achhe", "Kehte hain ki 'Ghalib' ka hai andaaz-e-bayaan aur"],
-     "meaning": "Duniya mein aur bhi bahut achhe shayar hain, par log kehte hain Ghalib ka kehne ka andaaz hi kuchh aur hai.",
-     "glossary": [["सुख़न-वर", "sukhan-war", "shayar"], ["अंदाज़-ए-बयाँ", "andaaz-e-bayaan", "kehne ka style"]]},
-
-    {"id": "kabir-003", "poet": "kabir", "form": "doha", "mood": "umeed",
-     "hi": ["धीरे धीरे रे मना, धीरे सब कुछ होय", "माली सींचे सौ घड़ा, ऋतु आए फल होय"],
-     "roman": ["Dheere dheere re mana, dheere sab kuchh hoy", "Maali seenche sau ghada, ritu aaye phal hoy"],
-     "meaning": "Ae mann, sabr rakh — sab dheere dheere hota hai. Maali sau ghade paani daal de, phal to mausam aane par hi lagta hai.",
-     "glossary": [["मना", "mana", "ae mann"], ["ऋतु", "ritu", "mausam"]]},
-
-    {"id": "ghalib-011", "poet": "ghalib", "form": "sher", "mood": "dard",
-     "hi": ["दिल ही तो है न संग-ओ-ख़िश्त दर्द से भर न आए क्यूँ", "रोएँगे हम हज़ार बार कोई हमें सताए क्यूँ"],
-     "roman": ["Dil hi to hai na sang-o-khisht dard se bhar na aaye kyun", "Royenge hum hazaar baar koi hamein sataaye kyun"],
-     "meaning": "Ye dil hai, koi patthar ya eent nahi — dard se bhar kyun na aaye? Hum hazaar baar royenge, koi humein sataaye hi kyun?",
-     "glossary": [["संग", "sang", "patthar"], ["ख़िश्त", "khisht", "eent"]]},
-
-    {"id": "momin-002", "poet": "momin", "form": "sher", "mood": "yaad",
-     "hi": ["वो जो हम में तुम में क़रार था तुम्हें याद हो कि न याद हो", "वही या'नी वादा निबाह का तुम्हें याद हो कि न याद हो"],
-     "roman": ["Wo jo hum mein tum mein qaraar tha tumhein yaad ho ki na yaad ho", "Wahi yaani waada nibaah ka tumhein yaad ho ki na yaad ho"],
-     "meaning": "Jo vaada humare beech tha — saath nibhaane ka — pata nahi tumhe ab yaad hai ya nahi.",
-     "glossary": [["क़रार", "qaraar", "vaada, samjhauta"], ["निबाह", "nibaah", "nibhaana"]]},
-
-    {"id": "ghalib-012", "poet": "ghalib", "form": "sher", "mood": "umeed",
-     "hi": ["रंज से ख़ूगर हुआ इंसाँ तो मिट जाता है रंज", "मुश्किलें मुझ पर पड़ीं इतनी कि आसाँ हो गईं"],
-     "roman": ["Ranj se khoogar hua insaan to mit jaata hai ranj", "Mushkilen mujh par padin itni ki aasaan ho gayin"],
-     "meaning": "Jab gham ki aadat pad jaaye to gham ka asar mit jaata hai. Mujh par itni mushkilein aayin ki ab woh aasaan lagne lagin.",
-     "glossary": [["रंज", "ranj", "gham"], ["ख़ूगर", "khoogar", "aadi, habit wala"]]},
-
-    {"id": "akbar-001", "poet": "akbar", "form": "sher", "mood": "shokhi",
-     "hi": ["हंगामा है क्यूँ बरपा थोड़ी सी जो पी ली है", "डाका तो नहीं मारा चोरी तो नहीं की है"],
-     "roman": ["Hangaama hai kyun barpa thodi si jo pee li hai", "Daaka to nahin maara chori to nahin ki hai"],
-     "meaning": "Thodi si pee li to itna hungama kyun? Daaka to nahi daala, chori to nahi ki! Shokhi bhara tanz.",
-     "glossary": [["बरपा", "barpa", "khada hona, machna"]]},
-
-    {"id": "ghalib-013", "poet": "ghalib", "form": "sher", "mood": "dard",
-     "hi": ["रगों में दौड़ते फिरने के हम नहीं क़ाइल", "जब आँख ही से न टपका तो फिर लहू क्या है"],
-     "roman": ["Ragon mein daudte phirne ke hum nahin qaayal", "Jab aankh hi se na tapka to phir lahoo kya hai"],
-     "meaning": "Sirf ragon mein daudne wale khoon ko hum khoon nahi maante. Jo dard mein aankh se na tapke, woh lahoo kis kaam ka?",
-     "glossary": [["क़ाइल", "qaayal", "maanne wala"], ["लहू", "lahoo", "khoon"]]},
-
-    {"id": "mir-004", "poet": "mir", "form": "sher", "mood": "dard",
-     "hi": ["उल्टी हो गईं सब तदबीरें कुछ न दवा ने काम किया", "देखा इस बीमारी-ए-दिल ने आख़िर काम तमाम किया"],
-     "roman": ["Ulti ho gayin sab tadbeeren kuchh na dawa ne kaam kiya", "Dekha is beemaari-e-dil ne aakhir kaam tamaam kiya"],
-     "meaning": "Saari koshishein ulti pad gayin, koi dawa kaam na aayi. Dekho, dil ki is beemari ne aakhir kaam tamaam kar diya.",
-     "glossary": [["तदबीर", "tadbeer", "upaay, koshish"], ["काम तमाम", "kaam tamaam", "ant, khatm"]]},
-
-    {"id": "ghalib-014", "poet": "ghalib", "form": "sher", "mood": "ruhaniyat",
-     "hi": ["न था कुछ तो ख़ुदा था कुछ न होता तो ख़ुदा होता", "डुबोया मुझ को होने ने न होता मैं तो क्या होता"],
-     "roman": ["Na tha kuchh to Khuda tha kuchh na hota to Khuda hota", "Duboya mujh ko hone ne na hota main to kya hota"],
-     "meaning": "Jab kuchh nahi tha tab bhi Khuda tha. Mujhe mere 'hone' ne hi dubo diya — main na hota to kya hota? Ghalib ka gehra falsafa.",
-     "glossary": [["होना", "hona", "wajood, existence"]]},
-
-    {"id": "kabir-004", "poet": "kabir", "form": "doha", "mood": "ishq",
-     "hi": ["पोथी पढ़ि पढ़ि जग मुआ, पंडित भया न कोय", "ढाई आखर प्रेम का, पढ़े सो पंडित होय"],
-     "roman": ["Pothi padhi padhi jag mua, pandit bhaya na koy", "Dhaai aakhar prem ka, padhe so pandit hoy"],
-     "meaning": "Kitaabein padh padh kar duniya guzar gayi, koi gyaani na bana. Jo prem ke dhaai akshar samajh le, wahi asli gyaani hai.",
-     "glossary": [["पोथी", "pothi", "kitaab"], ["आखर", "aakhar", "akshar"], ["मुआ", "mua", "mar gaya"]]},
-
-    {"id": "ghalib-015", "poet": "ghalib", "form": "sher", "mood": "umeed",
-     "hi": ["इशरत-ए-क़तरा है दरिया में फ़ना हो जाना", "दर्द का हद से गुज़रना है दवा हो जाना"],
-     "roman": ["Ishrat-e-qatra hai dariya mein fana ho jaana", "Dard ka had se guzarna hai dawa ho jaana"],
-     "meaning": "Boond ki khushi dariya mein mil jaane mein hai. Aur dard jab had se guzar jaata hai, to wahi dawa ban jaata hai.",
-     "glossary": [["इशरत", "ishrat", "khushi"], ["क़तरा", "qatra", "boond"], ["फ़ना", "fana", "mit jaana, mil jaana"]]},
-
-    {"id": "zafar-001", "poet": "zafar", "form": "sher", "mood": "yaad",
-     "hi": ["बात करनी मुझे मुश्किल कभी ऐसी तो न थी", "जैसी अब है तिरी महफ़िल कभी ऐसी तो न थी"],
-     "roman": ["Baat karni mujhe mushkil kabhi aisi to na thi", "Jaisi ab hai teri mehfil kabhi aisi to na thi"],
-     "meaning": "Mujhe baat karna pehle kabhi itna mushkil na tha. Teri mehfil bhi kabhi aisi na thi jaisi ab hai.",
-     "glossary": [["महफ़िल", "mehfil", "sabha, gathering"]]},
-
-    {"id": "ghalib-016", "poet": "ghalib", "form": "sher", "mood": "ruhaniyat",
-     "hi": ["काबा किस मुँह से जाओगे 'ग़ालिब'", "शर्म तुम को मगर नहीं आती"],
-     "roman": ["Kaaba kis munh se jaaoge 'Ghalib'", "Sharm tum ko magar nahin aati"],
-     "meaning": "Ghalib, kis munh se Kaaba jaoge? Par tumhe sharm to aati hi nahi — khud pe halka sa tanz.",
-     "glossary": [["काबा", "Kaaba", "Makka ka pavitra ghar"], ["मगर", "magar", "lekin"]]},
-
-    {"id": "mir-005", "poet": "mir", "form": "sher", "mood": "husn",
-     "hi": ["'मीर' उन नीम-बाज़ आँखों में", "सारी मस्ती शराब की सी है"],
-     "roman": ["'Mir' un neem-baaz aankhon mein", "Saari masti sharaab ki si hai"],
-     "meaning": "Mir, unki aadhi khuli aankhon mein aisa nasha hai jaise saari sharaab ka.",
-     "glossary": [["नीम-बाज़", "neem-baaz", "aadhi khuli"], ["मस्ती", "masti", "nasha, khumaar"]]},
-
-    {"id": "ghalib-017", "poet": "ghalib", "form": "sher", "mood": "zindagi",
-     "hi": ["बस-कि दुश्वार है हर काम का आसाँ होना", "आदमी को भी मयस्सर नहीं इंसाँ होना"],
-     "roman": ["Bas-ki dushwaar hai har kaam ka aasaan hona", "Aadmi ko bhi mayassar nahin insaan hona"],
-     "meaning": "Har kaam ka aasaan hona mushkil hai — yahan tak ki aadmi ke liye sachcha insaan ban paana bhi aasaan nahi.",
-     "glossary": [["दुश्वार", "dushwaar", "mushkil"], ["मयस्सर", "mayassar", "haasil, naseeb"]]},
-
-    {"id": "rahim-002", "poet": "rahim", "form": "doha", "mood": "naseehat",
-     "hi": ["रहिमन निज मन की बिथा, मन ही राखो गोय", "सुनि अठिलैहैं लोग सब, बाँटि न लैहै कोय"],
-     "roman": ["Rahiman nij man ki bitha, man hi raakho goy", "Suni athilaihain log sab, baanti na laihai koy"],
-     "meaning": "Apne mann ka dukh mann mein hi rakho. Log sun kar mazaak udaayenge, baantega koi nahi.",
-     "glossary": [["बिथा", "bitha", "dukh, vyatha"], ["गोय", "goy", "chhupa kar"], ["अठिलैहैं", "athilaihain", "mazaak udaayenge"]]},
-
-    {"id": "ghalib-018", "poet": "ghalib", "form": "sher", "mood": "dard",
-     "hi": ["हम को उन से वफ़ा की है उम्मीद", "जो नहीं जानते वफ़ा क्या है"],
-     "roman": ["Hum ko un se wafa ki hai ummeed", "Jo nahin jaante wafa kya hai"],
-     "meaning": "Humne wafa ki ummeed unse lagayi hai jo jaante hi nahi ki wafa hoti kya hai.",
-     "glossary": [["वफ़ा", "wafa", "vaada nibhaana, loyalty"]]},
-
-    {"id": "nazeer-001", "poet": "nazeer", "form": "sher", "mood": "zindagi",
-     "hi": ["सब ठाठ पड़ा रह जावेगा", "जब लाद चलेगा बंजारा"],
-     "roman": ["Sab thaath pada reh jaavega", "Jab laad chalega banjaara"],
-     "meaning": "Jab banjaara apna saaman laad kar chal dega, to saara thaath-baat yahin pada reh jaayega. Sab yahin chhoot jaata hai.",
-     "glossary": [["ठाठ", "thaath", "shaan-o-shaukat"], ["बंजारा", "banjaara", "ghoomta musafir (yahan: insaan ki rooh)"]]},
-
-    {"id": "ghalib-019", "poet": "ghalib", "form": "sher", "mood": "dosti",
-     "hi": ["ये कहाँ की दोस्ती है कि बने हैं दोस्त नासेह", "कोई चारासाज़ होता कोई ग़म-गुसार होता"],
-     "roman": ["Ye kahaan ki dosti hai ki bane hain dost naaseh", "Koi chaarasaaz hota koi gham-gusaar hota"],
-     "meaning": "Ye kaisi dosti hai ki dost sirf naseehat dene lage? Koi ilaaj karta, koi gham baantne wala hota.",
-     "glossary": [["नासेह", "naaseh", "naseehat dene wala"], ["चारासाज़", "chaarasaaz", "ilaaj karne wala"], ["ग़म-गुसार", "gham-gusaar", "gham baantne wala"]]},
-
-    {"id": "dagh-002", "poet": "dagh", "form": "sher", "mood": "husn",
-     "hi": ["ख़ूब पर्दा है कि चिलमन से लगे बैठे हैं", "साफ़ छुपते भी नहीं सामने आते भी नहीं"],
-     "roman": ["Khoob parda hai ki chilman se lage baithe hain", "Saaf chhupte bhi nahin saamne aate bhi nahin"],
-     "meaning": "Kya khoob parda hai — chilman se lag kar baithe hain. Na poori tarah chhupte hain, na saamne aate hain.",
-     "glossary": [["चिलमन", "chilman", "baans ka parda"]]},
-
-    {"id": "ghalib-020", "poet": "ghalib", "form": "sher", "mood": "ishq",
-     "hi": ["मोहब्बत में नहीं है फ़र्क़ जीने और मरने का", "उसी को देख कर जीते हैं जिस काफ़िर पे दम निकले"],
-     "roman": ["Mohabbat mein nahin hai farq jeene aur marne ka", "Usi ko dekh kar jeete hain jis kaafir pe dam nikle"],
-     "meaning": "Mohabbat mein jeene aur marne mein koi farq nahi. Jis berehem pe jaan jaati hai, usi ko dekh kar jeete bhi hain.",
-     "glossary": [["काफ़िर", "kaafir", "yahan: berehem mehboob"], ["फ़र्क़", "farq", "antar"]]},
-
-    {"id": "kabir-005", "poet": "kabir", "form": "doha", "mood": "naseehat",
-     "hi": ["ऐसी बानी बोलिए, मन का आपा खोय", "औरन को सीतल करे, आपहु सीतल होय"],
-     "roman": ["Aisi baani boliye, man ka aapa khoy", "Auran ko seetal kare, aaphu seetal hoy"],
-     "meaning": "Aisi boli bolo jisme ahankaar na ho — jo doosron ko sukoon de aur khud ko bhi.",
-     "glossary": [["बानी", "baani", "boli, vaani"], ["आपा", "aapa", "ahankaar"], ["सीतल", "seetal", "thanda, sukoon"]]},
-
-    {"id": "ghalib-021", "poet": "ghalib", "form": "sher", "mood": "yaad",
-     "hi": ["हुई मुद्दत कि 'ग़ालिब' मर गया पर याद आता है", "वो हर इक बात पर कहना कि यूँ होता तो क्या होता"],
-     "roman": ["Hui muddat ki 'Ghalib' mar gaya par yaad aata hai", "Wo har ik baat par kehna ki yun hota to kya hota"],
-     "meaning": "Ghalib ko gaye zamaana ho gaya, par uska har baat pe ye kehna yaad aata hai — 'aisa hota to kya hota?'",
-     "glossary": [["मुद्दत", "muddat", "lamba waqt"]]},
-
-    {"id": "mir-006", "poet": "mir", "form": "sher", "mood": "ishq",
-     "hi": ["दिखाई दिए यूँ कि बे-ख़ुद किया", "हमें आप से भी जुदा कर चले"],
-     "roman": ["Dikhaai diye yun ki be-khud kiya", "Hamein aap se bhi juda kar chale"],
-     "meaning": "Tum aise nazar aaye ki hum hosh kho baithe — humein khud se bhi alag kar gaye.",
-     "glossary": [["बे-ख़ुद", "be-khud", "khud se bekhabar"], ["जुदा", "juda", "alag"]]},
-
-    {"id": "ghalib-022", "poet": "ghalib", "form": "sher", "mood": "intezaar",
-     "hi": ["आह को चाहिए इक उम्र असर होने तक", "कौन जीता है तिरी ज़ुल्फ़ के सर होने तक"],
-     "roman": ["Aah ko chaahiye ik umr asar hone tak", "Kaun jeeta hai teri zulf ke sar hone tak"],
-     "meaning": "Dil ki aah ko asar dikhane mein poori umr lagti hai — aur tujhe jeet paane tak kaun zinda rehta hai?",
-     "glossary": [["असर", "asar", "prabhaav"], ["सर होना", "sar hona", "jeet liya jaana"]]},
-
-    {"id": "iqbal-002", "poet": "iqbal", "form": "sher", "mood": "ruhaniyat",
-     "hi": ["लब पे आती है दुआ बन के तमन्ना मेरी", "ज़िंदगी शम्अ की सूरत हो ख़ुदाया मेरी"],
-     "roman": ["Lab pe aati hai dua ban ke tamanna meri", "Zindagi shama ki soorat ho Khudaaya meri"],
-     "meaning": "Meri tamanna dua ban kar honthon pe aati hai — ae Khuda, meri zindagi shama jaisi ho, jo jal kar roshni de.",
-     "glossary": [["शम्अ", "shama", "mombatti, diya"], ["ख़ुदाया", "Khudaaya", "ae Khuda"]]},
-
-    {"id": "ghalib-023", "poet": "ghalib", "form": "sher", "mood": "intezaar",
-     "hi": ["हम ने माना कि तग़ाफ़ुल न करोगे लेकिन", "ख़ाक हो जाएँगे हम तुम को ख़बर होने तक"],
-     "roman": ["Hum ne maana ki taghaaful na karoge lekin", "Khaak ho jaayenge hum tum ko khabar hone tak"],
-     "meaning": "Maana tum anjaan nahi banoge, lekin jab tak tumhe khabar hogi, hum mitti ho chuke honge.",
-     "glossary": [["तग़ाफ़ुल", "taghaaful", "anjaan banna"], ["ख़ाक", "khaak", "mitti"]]},
-
-    {"id": "zauq-002", "poet": "zauq", "form": "sher", "mood": "dard",
-     "hi": ["अब तो घबरा के ये कहते हैं कि मर जाएँगे", "मर के भी चैन न पाया तो किधर जाएँगे"],
-     "roman": ["Ab to ghabra ke ye kehte hain ki mar jaayenge", "Mar ke bhi chain na paaya to kidhar jaayenge"],
-     "meaning": "Ghabra kar kehte hain ki mar jaayenge — par marne ke baad bhi chain na mila, to kahaan jaayenge?",
-     "glossary": [["चैन", "chain", "sukoon"]]},
-
-    {"id": "ghalib-024", "poet": "ghalib", "form": "sher", "mood": "adab",
-     "hi": ["रेख़्ते के तुम्हीं उस्ताद नहीं हो 'ग़ालिब'", "कहते हैं अगले ज़माने में कोई 'मीर' भी था"],
-     "roman": ["Rekhte ke tumhin ustaad nahin ho 'Ghalib'", "Kehte hain agle zamaane mein koi 'Mir' bhi tha"],
-     "meaning": "Ghalib, sirf tum hi Urdu shayari ke ustaad nahi — kehte hain pichhle zamaane mein ek Mir bhi tha. Ek ustaad ka doosre ustaad ko salaam.",
-     "glossary": [["रेख़्ता", "Rekhta", "Urdu ka purana naam"], ["अगले ज़माने", "agle zamaane", "beete daur mein"]]},
-
-    {"id": "rahim-003", "poet": "rahim", "form": "doha", "mood": "naseehat",
-     "hi": ["जो रहीम उत्तम प्रकृति, का करि सकत कुसंग", "चंदन विष ब्यापत नहीं, लिपटे रहत भुजंग"],
-     "roman": ["Jo Rahim uttam prakriti, ka kari sakat kusang", "Chandan vish byaapat nahin, lipte rahat bhujang"],
-     "meaning": "Jiska swabhaav achha hai, bure saath ka uspe asar nahi hota — chandan pe saanp lipte rehte hain, par zehar nahi chadhta.",
-     "glossary": [["कुसंग", "kusang", "bura saath"], ["भुजंग", "bhujang", "saanp"]]},
-
-    {"id": "ghalib-025", "poet": "ghalib", "form": "sher", "mood": "zindagi",
-     "hi": ["क़ैद-ए-हयात ओ बंद-ए-ग़म अस्ल में दोनों एक हैं", "मौत से पहले आदमी ग़म से नजात पाए क्यूँ"],
-     "roman": ["Qaid-e-hayaat o band-e-gham asl mein donon ek hain", "Maut se pehle aadmi gham se najaat paaye kyun"],
-     "meaning": "Zindagi ki qaid aur gham ki bedi asal mein ek hi hain. To maut se pehle gham se chhutkaara kaise mile?",
-     "glossary": [["हयात", "hayaat", "zindagi"], ["नजात", "najaat", "chhutkaara"]]},
-
-    {"id": "mir-007", "poet": "mir", "form": "sher", "mood": "ishq",
-     "hi": ["इश्क़ इक 'मीर' भारी पत्थर है", "कब ये तुझ ना-तवाँ से उठता है"],
-     "roman": ["Ishq ik 'Mir' bhaari patthar hai", "Kab ye tujh naa-tawaan se uthta hai"],
-     "meaning": "Mir, ishq ek bhaari patthar hai — tujh jaise kamzor se ye kahaan uthega?",
-     "glossary": [["ना-तवाँ", "naa-tawaan", "kamzor"]]},
-
-    {"id": "ghalib-026", "poet": "ghalib", "form": "sher", "mood": "ishq",
-     "hi": ["तिरे वादे पर जिए हम तो ये जान झूट जाना", "कि ख़ुशी से मर न जाते अगर ए'तिबार होता"],
-     "roman": ["Tere waade par jiye hum to ye jaan jhooth jaana", "Ki khushi se mar na jaate agar aitbaar hota"],
-     "meaning": "Hum tere vaade ke sahaare jiye — par ye mat samajhna ki yakeen tha. Yakeen hota, to khushi se hi mar jaate.",
-     "glossary": [["ए'तिबार", "aitbaar", "bharosa"]]},
-
-    {"id": "dagh-003", "poet": "dagh", "form": "sher", "mood": "adab",
-     "hi": ["उर्दू है जिस का नाम हमीं जानते हैं 'दाग़'", "हिन्दोस्ताँ में धूम हमारी ज़बाँ की है"],
-     "roman": ["Urdu hai jis ka naam hamin jaante hain 'Daagh'", "Hindostaan mein dhoom hamaari zabaan ki hai"],
-     "meaning": "Urdu naam ki zabaan ko asal mein hum hi jaante hain, Daagh — aur poore Hindustan mein isi zabaan ki dhoom hai.",
-     "glossary": [["ज़बाँ", "zabaan", "bhasha"], ["धूम", "dhoom", "shohrat, charcha"]]},
-
-    {"id": "ghalib-027", "poet": "ghalib", "form": "sher", "mood": "dard",
-     "hi": ["दर्द मिन्नत-कश-ए-दवा न हुआ", "मैं न अच्छा हुआ बुरा न हुआ"],
-     "roman": ["Dard minnat-kash-e-dawa na hua", "Main na achha hua bura na hua"],
-     "meaning": "Mera dard kisi dawa ka mohtaaj nahi bana. Main theek nahi hua — to kya bura hua? Dard ko apnaane ka andaaz.",
-     "glossary": [["मिन्नत-कश", "minnat-kash", "ehsaan uthaane wala"]]},
-
-    {"id": "mir-008", "poet": "mir", "form": "sher", "mood": "yaad",
-     "hi": ["अब तो जाते हैं बुत-कदे से 'मीर'", "फिर मिलेंगे अगर ख़ुदा लाया"],
-     "roman": ["Ab to jaate hain but-kade se 'Mir'", "Phir milenge agar Khuda laaya"],
-     "meaning": "Mir, ab to hum is mehfil se ja rahe hain — Khuda ne chaha to phir milenge.",
-     "glossary": [["बुत-कदा", "but-kada", "mandir; yahan: mehboob ki mehfil"]]},
-
-    {"id": "ghalib-028", "poet": "ghalib", "form": "sher", "mood": "naseehat",
-     "hi": ["न सुनो गर बुरा कहे कोई", "न कहो गर बुरा करे कोई"],
-     "roman": ["Na suno gar bura kahe koi", "Na kaho gar bura kare koi"],
-     "meaning": "Koi bura kahe to dil pe mat lo, koi bura kare to usse bura mat kaho. Seedhi si zindagi ki seekh.",
-     "glossary": [["गर", "gar", "agar"]]}
-  ]
+  "mir": {
+   "en": "Mir Taqi Mir",
+   "hi": "मीर तक़ी मीर",
+   "years": "1723–1810",
+   "died": 1810,
+   "tag": "mirtaqimir"
+  },
+  "dagh": {
+   "en": "Daagh Dehlvi",
+   "hi": "दाग़ देहलवी",
+   "years": "1831–1905",
+   "died": 1905,
+   "tag": "daaghdehlvi"
+  },
+  "momin": {
+   "en": "Momin Khan Momin",
+   "hi": "मोमिन ख़ाँ मोमिन",
+   "years": "1800–1852",
+   "died": 1852,
+   "tag": "momin"
+  },
+  "zauq": {
+   "en": "Sheikh Ibrahim Zauq",
+   "hi": "शेख़ इब्राहीम ज़ौक़",
+   "years": "1790–1854",
+   "died": 1854,
+   "tag": "zauq"
+  },
+  "zafar": {
+   "en": "Bahadur Shah Zafar",
+   "hi": "बहादुर शाह ज़फ़र",
+   "years": "1775–1862",
+   "died": 1862,
+   "tag": "bahadurshahzafar"
+  },
+  "amir": {
+   "en": "Ameer Minai",
+   "hi": "अमीर मीनाई",
+   "years": "1829–1900",
+   "died": 1900,
+   "tag": "ameerminai"
+  },
+  "akbar": {
+   "en": "Akbar Allahabadi",
+   "hi": "अकबर इलाहाबादी",
+   "years": "1846–1921",
+   "died": 1921,
+   "tag": "akbarallahabadi"
+  },
+  "nazeer": {
+   "en": "Nazeer Akbarabadi",
+   "hi": "नज़ीर अकबराबादी",
+   "years": "1735–1830",
+   "died": 1830,
+   "tag": "nazeerakbarabadi"
+  },
+  "iqbal": {
+   "en": "Allama Iqbal",
+   "hi": "अल्लामा इक़बाल",
+   "years": "1877–1938",
+   "died": 1938,
+   "tag": "allamaiqbal"
+  },
+  "kabir": {
+   "en": "Sant Kabir",
+   "hi": "संत कबीर",
+   "years": "15वीं सदी",
+   "died": 1518,
+   "tag": "kabirdohe"
+  },
+  "rahim": {
+   "en": "Abdul Rahim Khan-i-Khanan",
+   "hi": "रहीम",
+   "years": "1556–1627",
+   "died": 1627,
+   "tag": "rahimkedohe"
+  },
+  "dard": {
+   "en": "Khwaja Mir Dard",
+   "hi": "ख़्वाजा मीर दर्द",
+   "years": "1721–1785",
+   "died": 1785,
+   "tag": "khwajamirdard"
+  },
+  "tulsi": {
+   "en": "Goswami Tulsidas",
+   "hi": "गोस्वामी तुलसीदास",
+   "years": "1532–1623",
+   "died": 1623,
+   "tag": "tulsidas"
+  }
+ },
+ "items": [
+  {
+   "id": "ghalib-001",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "zindagi",
+   "hi": [
+    "हज़ारों ख़्वाहिशें ऐसी कि हर ख़्वाहिश पे दम निकले",
+    "बहुत निकले मिरे अरमान लेकिन फिर भी कम निकले"
+   ],
+   "roman": [
+    "Hazaaron khwahishen aisi ki har khwahish pe dam nikle",
+    "Bahut nikle mere armaan lekin phir bhi kam nikle"
+   ],
+   "meaning": "Itni khwahishen hain ki har ek pe jaan nikal jaaye. Bahut se armaan poore bhi hue, phir bhi dil ko kam hi lage — chahat kabhi khatm nahi hoti.",
+   "glossary": [
+    [
+     "ख़्वाहिश",
+     "khwahish",
+     "ichha, wish"
+    ],
+    [
+     "दम निकलना",
+     "dam nikalna",
+     "jaan nikal jaana"
+    ],
+    [
+     "अरमान",
+     "armaan",
+     "dil ki tamanna"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-001",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "बुरा जो देखन मैं चला, बुरा न मिलिया कोय",
+    "जो दिल खोजा आपना, मुझ-सा बुरा न कोय"
+   ],
+   "roman": [
+    "Bura jo dekhan main chala, bura na miliya koy",
+    "Jo dil khoja aapna, mujh-sa bura na koy"
+   ],
+   "meaning": "Duniya mein bura insaan dhoondhne nikla to koi na mila. Apne dil mein jhaanka to samjha — mujhse bura koi nahi.",
+   "glossary": [
+    [
+     "देखन",
+     "dekhan",
+     "dekhne"
+    ],
+    [
+     "आपना",
+     "aapna",
+     "apna"
+    ],
+    [
+     "कोय",
+     "koy",
+     "koi"
+    ]
+   ]
+  },
+  {
+   "id": "mir-001",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "पत्ता पत्ता बूटा बूटा हाल हमारा जाने है",
+    "जाने न जाने गुल ही न जाने बाग़ तो सारा जाने है"
+   ],
+   "roman": [
+    "Patta patta boota boota haal hamaara jaane hai",
+    "Jaane na jaane gul hi na jaane baagh to saara jaane hai"
+   ],
+   "meaning": "Baag ka har patta, har paudha mera haal jaanta hai. Bas woh ek phool — mehboob — hi anjaan hai, baaki saara baag jaanta hai.",
+   "glossary": [
+    [
+     "बूटा",
+     "boota",
+     "chhota paudha"
+    ],
+    [
+     "गुल",
+     "gul",
+     "phool (yahan: mehboob)"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-002",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "दिल-ए-नादाँ तुझे हुआ क्या है",
+    "आख़िर इस दर्द की दवा क्या है"
+   ],
+   "roman": [
+    "Dil-e-naadaan tujhe hua kya hai",
+    "Aakhir is dard ki dawa kya hai"
+   ],
+   "meaning": "Ae naasamajh dil, aakhir tujhe hua kya hai? Is dard ka koi ilaaj bhi hai ya nahi?",
+   "glossary": [
+    [
+     "नादाँ",
+     "naadaan",
+     "naasamajh, bhola"
+    ],
+    [
+     "दवा",
+     "dawa",
+     "ilaaj"
+    ]
+   ]
+  },
+  {
+   "id": "momin-001",
+   "poet": "momin",
+   "form": "sher",
+   "mood": "tanhai",
+   "hi": [
+    "तुम मिरे पास होते हो गोया",
+    "जब कोई दूसरा नहीं होता"
+   ],
+   "roman": [
+    "Tum mere paas hote ho goya",
+    "Jab koi doosra nahin hota"
+   ],
+   "meaning": "Jab koi aur paas nahi hota, tab lagta hai jaise tum mere paas ho. Kehte hain Ghalib bhi is sher ke deewane the.",
+   "glossary": [
+    [
+     "गोया",
+     "goya",
+     "jaise, maano"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-003",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "इश्क़ ने 'ग़ालिब' निकम्मा कर दिया",
+    "वर्ना हम भी आदमी थे काम के"
+   ],
+   "roman": [
+    "Ishq ne 'Ghalib' nikamma kar diya",
+    "Warna hum bhi aadmi the kaam ke"
+   ],
+   "meaning": "Mohabbat ne humein kisi kaam ka nahi chhoda, warna hum bhi kabhi kaam ke aadmi hua karte the. Muskaan ke saath gehri baat.",
+   "glossary": [
+    [
+     "निकम्मा",
+     "nikamma",
+     "bekaar"
+    ],
+    [
+     "वर्ना",
+     "warna",
+     "nahi to"
+    ]
+   ]
+  },
+  {
+   "id": "rahim-001",
+   "poet": "rahim",
+   "form": "doha",
+   "mood": "dosti",
+   "hi": [
+    "रहिमन धागा प्रेम का, मत तोड़ो चटकाय",
+    "टूटे से फिर ना जुड़े, जुड़े गाँठ परि जाय"
+   ],
+   "roman": [
+    "Rahiman dhaaga prem ka, mat todo chatkaay",
+    "Toote se phir na jude, jude gaanth pari jaay"
+   ],
+   "meaning": "Prem ka dhaaga jhatke se mat todo. Toota to judta nahi, aur jud bhi jaaye to beech mein gaanth reh jaati hai.",
+   "glossary": [
+    [
+     "चटकाय",
+     "chatkaay",
+     "jhatke se"
+    ],
+    [
+     "गाँठ",
+     "gaanth",
+     "gaanth, knot"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-004",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ruhaniyat",
+   "hi": [
+    "हम को मालूम है जन्नत की हक़ीक़त लेकिन",
+    "दिल के ख़ुश रखने को 'ग़ालिब' ये ख़याल अच्छा है"
+   ],
+   "roman": [
+    "Hum ko maaloom hai jannat ki haqeeqat lekin",
+    "Dil ke khush rakhne ko 'Ghalib' ye khayaal achha hai"
+   ],
+   "meaning": "Jannat ki asliyat hum jaante hain, phir bhi dil behlaane ke liye ye khayaal bura nahi.",
+   "glossary": [
+    [
+     "हक़ीक़त",
+     "haqeeqat",
+     "asliyat, sach"
+    ],
+    [
+     "जन्नत",
+     "jannat",
+     "swarg"
+    ]
+   ]
+  },
+  {
+   "id": "dagh-001",
+   "poet": "dagh",
+   "form": "sher",
+   "mood": "intezaar",
+   "hi": [
+    "ग़ज़ब किया तिरे वादे पे ए'तिबार किया",
+    "तमाम रात क़यामत का इंतिज़ार किया"
+   ],
+   "roman": [
+    "Ghazab kiya tere waade pe aitbaar kiya",
+    "Tamaam raat qayaamat ka intezaar kiya"
+   ],
+   "meaning": "Badi galti ho gayi jo tere vaade pe bharosa kiya — saari raat aise intezaar kiya jaise qayaamat aane wali ho.",
+   "glossary": [
+    [
+     "ग़ज़ब",
+     "ghazab",
+     "anarth, badi galti"
+    ],
+    [
+     "ए'तिबार",
+     "aitbaar",
+     "bharosa"
+    ],
+    [
+     "क़यामत",
+     "qayaamat",
+     "pralay ka din"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-005",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "intezaar",
+   "hi": [
+    "ये न थी हमारी क़िस्मत कि विसाल-ए-यार होता",
+    "अगर और जीते रहते यही इंतिज़ार होता"
+   ],
+   "roman": [
+    "Ye na thi hamaari qismat ki visaal-e-yaar hota",
+    "Agar aur jeete rehte yahi intezaar hota"
+   ],
+   "meaning": "Mehboob se milna humari kismat mein tha hi nahi. Aur jeete, to bas yahi intezaar chalta rehta.",
+   "glossary": [
+    [
+     "विसाल-ए-यार",
+     "visaal-e-yaar",
+     "mehboob se milan"
+    ]
+   ]
+  },
+  {
+   "id": "mir-002",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "husn",
+   "hi": [
+    "नाज़ुकी उस के लब की क्या कहिए",
+    "पंखुड़ी इक गुलाब की सी है"
+   ],
+   "roman": [
+    "Naazuki us ke lab ki kya kahiye",
+    "Pankhudi ik gulaab ki si hai"
+   ],
+   "meaning": "Uske honthon ki nazakat ka kya kehna — jaise gulaab ki ek pankhudi ho.",
+   "glossary": [
+    [
+     "नाज़ुकी",
+     "naazuki",
+     "komalta"
+    ],
+    [
+     "लब",
+     "lab",
+     "honth"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-002",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "काल करे सो आज कर, आज करे सो अब",
+    "पल में परलय होएगी, बहुरि करेगा कब"
+   ],
+   "roman": [
+    "Kaal kare so aaj kar, aaj kare so ab",
+    "Pal mein parlay hoyegi, bahuri karega kab"
+   ],
+   "meaning": "Jo kal karna hai woh aaj karo, jo aaj karna hai woh abhi. Pal bhar mein sab badal sakta hai — phir kab karoge?",
+   "glossary": [
+    [
+     "परलय",
+     "parlay",
+     "pralay, tabaahi"
+    ],
+    [
+     "बहुरि",
+     "bahuri",
+     "phir"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-006",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "उन के देखे से जो आ जाती है मुँह पर रौनक़",
+    "वो समझते हैं कि बीमार का हाल अच्छा है"
+   ],
+   "roman": [
+    "Un ke dekhe se jo aa jaati hai munh par raunaq",
+    "Wo samajhte hain ki beemaar ka haal achha hai"
+   ],
+   "meaning": "Unhe dekhte hi chehre pe jo chamak aa jaati hai, usse woh samajhte hain ki beemaar theek ho gaya. Asal ilaaj to woh khud hain.",
+   "glossary": [
+    [
+     "रौनक़",
+     "raunaq",
+     "chamak, taazgi"
+    ]
+   ]
+  },
+  {
+   "id": "zauq-001",
+   "poet": "zauq",
+   "form": "sher",
+   "mood": "zindagi",
+   "hi": [
+    "लाई हयात आए क़ज़ा ले चली चले",
+    "अपनी ख़ुशी न आए न अपनी ख़ुशी चले"
+   ],
+   "roman": [
+    "Laayi hayaat aaye qaza le chali chale",
+    "Apni khushi na aaye na apni khushi chale"
+   ],
+   "meaning": "Zindagi laayi to aa gaye, maut le chali to chal diye. Na apni marzi se aaye, na apni marzi se ja rahe hain.",
+   "glossary": [
+    [
+     "हयात",
+     "hayaat",
+     "zindagi"
+    ],
+    [
+     "क़ज़ा",
+     "qaza",
+     "maut"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-007",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "इश्क़ पर ज़ोर नहीं है ये वो आतिश 'ग़ालिब'",
+    "कि लगाए न लगे और बुझाए न बने"
+   ],
+   "roman": [
+    "Ishq par zor nahin hai ye wo aatish 'Ghalib'",
+    "Ki lagaaye na lage aur bujhaaye na bane"
+   ],
+   "meaning": "Mohabbat pe kisi ka bas nahi chalta. Ye aisi aag hai jo chaaho to lagti nahi, aur lag jaaye to bujhti nahi.",
+   "glossary": [
+    [
+     "आतिश",
+     "aatish",
+     "aag"
+    ],
+    [
+     "ज़ोर",
+     "zor",
+     "bas, control"
+    ]
+   ]
+  },
+  {
+   "id": "amir-001",
+   "poet": "amir",
+   "form": "sher",
+   "mood": "husn",
+   "hi": [
+    "सरकती जाए है रुख़ से नक़ाब आहिस्ता आहिस्ता",
+    "निकलता आ रहा है आफ़ताब आहिस्ता आहिस्ता"
+   ],
+   "roman": [
+    "Sarakti jaaye hai rukh se naqaab aahista aahista",
+    "Nikalta aa raha hai aaftaab aahista aahista"
+   ],
+   "meaning": "Chehre se naqaab dheere dheere sarak raha hai — jaise dheere dheere suraj nikal raha ho.",
+   "glossary": [
+    [
+     "रुख़",
+     "rukh",
+     "chehra"
+    ],
+    [
+     "आफ़ताब",
+     "aaftaab",
+     "suraj"
+    ],
+    [
+     "आहिस्ता",
+     "aahista",
+     "dheere"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-008",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "कोई उम्मीद बर नहीं आती",
+    "कोई सूरत नज़र नहीं आती"
+   ],
+   "roman": [
+    "Koi ummeed bar nahin aati",
+    "Koi soorat nazar nahin aati"
+   ],
+   "meaning": "Koi bhi ummeed poori nahi hoti, aur koi raasta dikhai nahi deta.",
+   "glossary": [
+    [
+     "बर आना",
+     "bar aana",
+     "poora hona"
+    ],
+    [
+     "सूरत",
+     "soorat",
+     "raasta, tareeqa"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-009",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "zindagi",
+   "hi": [
+    "मौत का एक दिन मुअय्यन है",
+    "नींद क्यूँ रात भर नहीं आती"
+   ],
+   "roman": [
+    "Maut ka ek din muayyan hai",
+    "Neend kyun raat bhar nahin aati"
+   ],
+   "meaning": "Maut ka din to pehle se tay hai — phir uski fikr mein raat bhar neend kyun nahi aati?",
+   "glossary": [
+    [
+     "मुअय्यन",
+     "muayyan",
+     "tay, fixed"
+    ]
+   ]
+  },
+  {
+   "id": "iqbal-001",
+   "poet": "iqbal",
+   "form": "sher",
+   "mood": "watan",
+   "hi": [
+    "मज़हब नहीं सिखाता आपस में बैर रखना",
+    "हिंदी हैं हम वतन है हिन्दोस्ताँ हमारा"
+   ],
+   "roman": [
+    "Mazhab nahin sikhaata aapas mein bair rakhna",
+    "Hindi hain hum watan hai Hindostaan hamaara"
+   ],
+   "meaning": "Koi dharm aapas mein dushmani rakhna nahi sikhata. Hum sab Hindi hain, aur humara watan Hindustan hai.",
+   "glossary": [
+    [
+     "मज़हब",
+     "mazhab",
+     "dharm"
+    ],
+    [
+     "बैर",
+     "bair",
+     "dushmani"
+    ]
+   ]
+  },
+  {
+   "id": "mir-003",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "राह-ए-दूर-ए-इश्क़ में रोता है क्या",
+    "आगे आगे देखिए होता है क्या"
+   ],
+   "roman": [
+    "Raah-e-door-e-ishq mein rota hai kya",
+    "Aage aage dekhiye hota hai kya"
+   ],
+   "meaning": "Ishq ka safar to abhi bahut lamba hai, abhi se kyun ro rahe ho? Aage aage dekho kya kya hota hai.",
+   "glossary": [
+    [
+     "राह-ए-दूर",
+     "raah-e-door",
+     "lambi raah"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-010",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "adab",
+   "hi": [
+    "हैं और भी दुनिया में सुख़न-वर बहुत अच्छे",
+    "कहते हैं कि 'ग़ालिब' का है अंदाज़-ए-बयाँ और"
+   ],
+   "roman": [
+    "Hain aur bhi duniya mein sukhan-war bahut achhe",
+    "Kehte hain ki 'Ghalib' ka hai andaaz-e-bayaan aur"
+   ],
+   "meaning": "Duniya mein aur bhi bahut achhe shayar hain, par log kehte hain Ghalib ka kehne ka andaaz hi kuchh aur hai.",
+   "glossary": [
+    [
+     "सुख़न-वर",
+     "sukhan-war",
+     "shayar"
+    ],
+    [
+     "अंदाज़-ए-बयाँ",
+     "andaaz-e-bayaan",
+     "kehne ka style"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-003",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "umeed",
+   "hi": [
+    "धीरे धीरे रे मना, धीरे सब कुछ होय",
+    "माली सींचे सौ घड़ा, ऋतु आए फल होय"
+   ],
+   "roman": [
+    "Dheere dheere re mana, dheere sab kuchh hoy",
+    "Maali seenche sau ghada, ritu aaye phal hoy"
+   ],
+   "meaning": "Ae mann, sabr rakh — sab dheere dheere hota hai. Maali sau ghade paani daal de, phal to mausam aane par hi lagta hai.",
+   "glossary": [
+    [
+     "मना",
+     "mana",
+     "ae mann"
+    ],
+    [
+     "ऋतु",
+     "ritu",
+     "mausam"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-011",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "दिल ही तो है न संग-ओ-ख़िश्त दर्द से भर न आए क्यूँ",
+    "रोएँगे हम हज़ार बार कोई हमें सताए क्यूँ"
+   ],
+   "roman": [
+    "Dil hi to hai na sang-o-khisht dard se bhar na aaye kyun",
+    "Royenge hum hazaar baar koi hamein sataaye kyun"
+   ],
+   "meaning": "Ye dil hai, koi patthar ya eent nahi — dard se bhar kyun na aaye? Hum hazaar baar royenge, koi humein sataaye hi kyun?",
+   "glossary": [
+    [
+     "संग",
+     "sang",
+     "patthar"
+    ],
+    [
+     "ख़िश्त",
+     "khisht",
+     "eent"
+    ]
+   ]
+  },
+  {
+   "id": "momin-002",
+   "poet": "momin",
+   "form": "sher",
+   "mood": "yaad",
+   "hi": [
+    "वो जो हम में तुम में क़रार था तुम्हें याद हो कि न याद हो",
+    "वही या'नी वादा निबाह का तुम्हें याद हो कि न याद हो"
+   ],
+   "roman": [
+    "Wo jo hum mein tum mein qaraar tha tumhein yaad ho ki na yaad ho",
+    "Wahi yaani waada nibaah ka tumhein yaad ho ki na yaad ho"
+   ],
+   "meaning": "Jo vaada humare beech tha — saath nibhaane ka — pata nahi tumhe ab yaad hai ya nahi.",
+   "glossary": [
+    [
+     "क़रार",
+     "qaraar",
+     "vaada, samjhauta"
+    ],
+    [
+     "निबाह",
+     "nibaah",
+     "nibhaana"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-012",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "umeed",
+   "hi": [
+    "रंज से ख़ूगर हुआ इंसाँ तो मिट जाता है रंज",
+    "मुश्किलें मुझ पर पड़ीं इतनी कि आसाँ हो गईं"
+   ],
+   "roman": [
+    "Ranj se khoogar hua insaan to mit jaata hai ranj",
+    "Mushkilen mujh par padin itni ki aasaan ho gayin"
+   ],
+   "meaning": "Jab gham ki aadat pad jaaye to gham ka asar mit jaata hai. Mujh par itni mushkilein aayin ki ab woh aasaan lagne lagin.",
+   "glossary": [
+    [
+     "रंज",
+     "ranj",
+     "gham"
+    ],
+    [
+     "ख़ूगर",
+     "khoogar",
+     "aadi, habit wala"
+    ]
+   ]
+  },
+  {
+   "id": "akbar-001",
+   "poet": "akbar",
+   "form": "sher",
+   "mood": "shokhi",
+   "hi": [
+    "हंगामा है क्यूँ बरपा थोड़ी सी जो पी ली है",
+    "डाका तो नहीं मारा चोरी तो नहीं की है"
+   ],
+   "roman": [
+    "Hangaama hai kyun barpa thodi si jo pee li hai",
+    "Daaka to nahin maara chori to nahin ki hai"
+   ],
+   "meaning": "Thodi si pee li to itna hungama kyun? Daaka to nahi daala, chori to nahi ki! Shokhi bhara tanz.",
+   "glossary": [
+    [
+     "बरपा",
+     "barpa",
+     "khada hona, machna"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-013",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "रगों में दौड़ते फिरने के हम नहीं क़ाइल",
+    "जब आँख ही से न टपका तो फिर लहू क्या है"
+   ],
+   "roman": [
+    "Ragon mein daudte phirne ke hum nahin qaayal",
+    "Jab aankh hi se na tapka to phir lahoo kya hai"
+   ],
+   "meaning": "Sirf ragon mein daudne wale khoon ko hum khoon nahi maante. Jo dard mein aankh se na tapke, woh lahoo kis kaam ka?",
+   "glossary": [
+    [
+     "क़ाइल",
+     "qaayal",
+     "maanne wala"
+    ],
+    [
+     "लहू",
+     "lahoo",
+     "khoon"
+    ]
+   ]
+  },
+  {
+   "id": "mir-004",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "उल्टी हो गईं सब तदबीरें कुछ न दवा ने काम किया",
+    "देखा इस बीमारी-ए-दिल ने आख़िर काम तमाम किया"
+   ],
+   "roman": [
+    "Ulti ho gayin sab tadbeeren kuchh na dawa ne kaam kiya",
+    "Dekha is beemaari-e-dil ne aakhir kaam tamaam kiya"
+   ],
+   "meaning": "Saari koshishein ulti pad gayin, koi dawa kaam na aayi. Dekho, dil ki is beemari ne aakhir kaam tamaam kar diya.",
+   "glossary": [
+    [
+     "तदबीर",
+     "tadbeer",
+     "upaay, koshish"
+    ],
+    [
+     "काम तमाम",
+     "kaam tamaam",
+     "ant, khatm"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-014",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ruhaniyat",
+   "hi": [
+    "न था कुछ तो ख़ुदा था कुछ न होता तो ख़ुदा होता",
+    "डुबोया मुझ को होने ने न होता मैं तो क्या होता"
+   ],
+   "roman": [
+    "Na tha kuchh to Khuda tha kuchh na hota to Khuda hota",
+    "Duboya mujh ko hone ne na hota main to kya hota"
+   ],
+   "meaning": "Jab kuchh nahi tha tab bhi Khuda tha. Mujhe mere 'hone' ne hi dubo diya — main na hota to kya hota? Ghalib ka gehra falsafa.",
+   "glossary": [
+    [
+     "होना",
+     "hona",
+     "wajood, existence"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-004",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "ishq",
+   "hi": [
+    "पोथी पढ़ि पढ़ि जग मुआ, पंडित भया न कोय",
+    "ढाई आखर प्रेम का, पढ़े सो पंडित होय"
+   ],
+   "roman": [
+    "Pothi padhi padhi jag mua, pandit bhaya na koy",
+    "Dhaai aakhar prem ka, padhe so pandit hoy"
+   ],
+   "meaning": "Kitaabein padh padh kar duniya guzar gayi, koi gyaani na bana. Jo prem ke dhaai akshar samajh le, wahi asli gyaani hai.",
+   "glossary": [
+    [
+     "पोथी",
+     "pothi",
+     "kitaab"
+    ],
+    [
+     "आखर",
+     "aakhar",
+     "akshar"
+    ],
+    [
+     "मुआ",
+     "mua",
+     "mar gaya"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-015",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "umeed",
+   "hi": [
+    "इशरत-ए-क़तरा है दरिया में फ़ना हो जाना",
+    "दर्द का हद से गुज़रना है दवा हो जाना"
+   ],
+   "roman": [
+    "Ishrat-e-qatra hai dariya mein fana ho jaana",
+    "Dard ka had se guzarna hai dawa ho jaana"
+   ],
+   "meaning": "Boond ki khushi dariya mein mil jaane mein hai. Aur dard jab had se guzar jaata hai, to wahi dawa ban jaata hai.",
+   "glossary": [
+    [
+     "इशरत",
+     "ishrat",
+     "khushi"
+    ],
+    [
+     "क़तरा",
+     "qatra",
+     "boond"
+    ],
+    [
+     "फ़ना",
+     "fana",
+     "mit jaana, mil jaana"
+    ]
+   ]
+  },
+  {
+   "id": "zafar-001",
+   "poet": "zafar",
+   "form": "sher",
+   "mood": "yaad",
+   "hi": [
+    "बात करनी मुझे मुश्किल कभी ऐसी तो न थी",
+    "जैसी अब है तिरी महफ़िल कभी ऐसी तो न थी"
+   ],
+   "roman": [
+    "Baat karni mujhe mushkil kabhi aisi to na thi",
+    "Jaisi ab hai teri mehfil kabhi aisi to na thi"
+   ],
+   "meaning": "Mujhe baat karna pehle kabhi itna mushkil na tha. Teri mehfil bhi kabhi aisi na thi jaisi ab hai.",
+   "glossary": [
+    [
+     "महफ़िल",
+     "mehfil",
+     "sabha, gathering"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-016",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ruhaniyat",
+   "hi": [
+    "काबा किस मुँह से जाओगे 'ग़ालिब'",
+    "शर्म तुम को मगर नहीं आती"
+   ],
+   "roman": [
+    "Kaaba kis munh se jaaoge 'Ghalib'",
+    "Sharm tum ko magar nahin aati"
+   ],
+   "meaning": "Ghalib, kis munh se Kaaba jaoge? Par tumhe sharm to aati hi nahi — khud pe halka sa tanz.",
+   "glossary": [
+    [
+     "काबा",
+     "Kaaba",
+     "Makka ka pavitra ghar"
+    ],
+    [
+     "मगर",
+     "magar",
+     "lekin"
+    ]
+   ]
+  },
+  {
+   "id": "mir-005",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "husn",
+   "hi": [
+    "'मीर' उन नीम-बाज़ आँखों में",
+    "सारी मस्ती शराब की सी है"
+   ],
+   "roman": [
+    "'Mir' un neem-baaz aankhon mein",
+    "Saari masti sharaab ki si hai"
+   ],
+   "meaning": "Mir, unki aadhi khuli aankhon mein aisa nasha hai jaise saari sharaab ka.",
+   "glossary": [
+    [
+     "नीम-बाज़",
+     "neem-baaz",
+     "aadhi khuli"
+    ],
+    [
+     "मस्ती",
+     "masti",
+     "nasha, khumaar"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-017",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "zindagi",
+   "hi": [
+    "बस-कि दुश्वार है हर काम का आसाँ होना",
+    "आदमी को भी मयस्सर नहीं इंसाँ होना"
+   ],
+   "roman": [
+    "Bas-ki dushwaar hai har kaam ka aasaan hona",
+    "Aadmi ko bhi mayassar nahin insaan hona"
+   ],
+   "meaning": "Har kaam ka aasaan hona mushkil hai — yahan tak ki aadmi ke liye sachcha insaan ban paana bhi aasaan nahi.",
+   "glossary": [
+    [
+     "दुश्वार",
+     "dushwaar",
+     "mushkil"
+    ],
+    [
+     "मयस्सर",
+     "mayassar",
+     "haasil, naseeb"
+    ]
+   ]
+  },
+  {
+   "id": "rahim-002",
+   "poet": "rahim",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "रहिमन निज मन की बिथा, मन ही राखो गोय",
+    "सुनि अठिलैहैं लोग सब, बाँटि न लैहै कोय"
+   ],
+   "roman": [
+    "Rahiman nij man ki bitha, man hi raakho goy",
+    "Suni athilaihain log sab, baanti na laihai koy"
+   ],
+   "meaning": "Apne mann ka dukh mann mein hi rakho. Log sun kar mazaak udaayenge, baantega koi nahi.",
+   "glossary": [
+    [
+     "बिथा",
+     "bitha",
+     "dukh, vyatha"
+    ],
+    [
+     "गोय",
+     "goy",
+     "chhupa kar"
+    ],
+    [
+     "अठिलैहैं",
+     "athilaihain",
+     "mazaak udaayenge"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-018",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "हम को उन से वफ़ा की है उम्मीद",
+    "जो नहीं जानते वफ़ा क्या है"
+   ],
+   "roman": [
+    "Hum ko un se wafa ki hai ummeed",
+    "Jo nahin jaante wafa kya hai"
+   ],
+   "meaning": "Humne wafa ki ummeed unse lagayi hai jo jaante hi nahi ki wafa hoti kya hai.",
+   "glossary": [
+    [
+     "वफ़ा",
+     "wafa",
+     "vaada nibhaana, loyalty"
+    ]
+   ]
+  },
+  {
+   "id": "nazeer-001",
+   "poet": "nazeer",
+   "form": "sher",
+   "mood": "zindagi",
+   "hi": [
+    "सब ठाठ पड़ा रह जावेगा",
+    "जब लाद चलेगा बंजारा"
+   ],
+   "roman": [
+    "Sab thaath pada reh jaavega",
+    "Jab laad chalega banjaara"
+   ],
+   "meaning": "Jab banjaara apna saaman laad kar chal dega, to saara thaath-baat yahin pada reh jaayega. Sab yahin chhoot jaata hai.",
+   "glossary": [
+    [
+     "ठाठ",
+     "thaath",
+     "shaan-o-shaukat"
+    ],
+    [
+     "बंजारा",
+     "banjaara",
+     "ghoomta musafir (yahan: insaan ki rooh)"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-019",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "dosti",
+   "hi": [
+    "ये कहाँ की दोस्ती है कि बने हैं दोस्त नासेह",
+    "कोई चारासाज़ होता कोई ग़म-गुसार होता"
+   ],
+   "roman": [
+    "Ye kahaan ki dosti hai ki bane hain dost naaseh",
+    "Koi chaarasaaz hota koi gham-gusaar hota"
+   ],
+   "meaning": "Ye kaisi dosti hai ki dost sirf naseehat dene lage? Koi ilaaj karta, koi gham baantne wala hota.",
+   "glossary": [
+    [
+     "नासेह",
+     "naaseh",
+     "naseehat dene wala"
+    ],
+    [
+     "चारासाज़",
+     "chaarasaaz",
+     "ilaaj karne wala"
+    ],
+    [
+     "ग़म-गुसार",
+     "gham-gusaar",
+     "gham baantne wala"
+    ]
+   ]
+  },
+  {
+   "id": "dagh-002",
+   "poet": "dagh",
+   "form": "sher",
+   "mood": "husn",
+   "hi": [
+    "ख़ूब पर्दा है कि चिलमन से लगे बैठे हैं",
+    "साफ़ छुपते भी नहीं सामने आते भी नहीं"
+   ],
+   "roman": [
+    "Khoob parda hai ki chilman se lage baithe hain",
+    "Saaf chhupte bhi nahin saamne aate bhi nahin"
+   ],
+   "meaning": "Kya khoob parda hai — chilman se lag kar baithe hain. Na poori tarah chhupte hain, na saamne aate hain.",
+   "glossary": [
+    [
+     "चिलमन",
+     "chilman",
+     "baans ka parda"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-020",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "मोहब्बत में नहीं है फ़र्क़ जीने और मरने का",
+    "उसी को देख कर जीते हैं जिस काफ़िर पे दम निकले"
+   ],
+   "roman": [
+    "Mohabbat mein nahin hai farq jeene aur marne ka",
+    "Usi ko dekh kar jeete hain jis kaafir pe dam nikle"
+   ],
+   "meaning": "Mohabbat mein jeene aur marne mein koi farq nahi. Jis berehem pe jaan jaati hai, usi ko dekh kar jeete bhi hain.",
+   "glossary": [
+    [
+     "काफ़िर",
+     "kaafir",
+     "yahan: berehem mehboob"
+    ],
+    [
+     "फ़र्क़",
+     "farq",
+     "antar"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-005",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "ऐसी बानी बोलिए, मन का आपा खोय",
+    "औरन को सीतल करे, आपहु सीतल होय"
+   ],
+   "roman": [
+    "Aisi baani boliye, man ka aapa khoy",
+    "Auran ko seetal kare, aaphu seetal hoy"
+   ],
+   "meaning": "Aisi boli bolo jisme ahankaar na ho — jo doosron ko sukoon de aur khud ko bhi.",
+   "glossary": [
+    [
+     "बानी",
+     "baani",
+     "boli, vaani"
+    ],
+    [
+     "आपा",
+     "aapa",
+     "ahankaar"
+    ],
+    [
+     "सीतल",
+     "seetal",
+     "thanda, sukoon"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-021",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "yaad",
+   "hi": [
+    "हुई मुद्दत कि 'ग़ालिब' मर गया पर याद आता है",
+    "वो हर इक बात पर कहना कि यूँ होता तो क्या होता"
+   ],
+   "roman": [
+    "Hui muddat ki 'Ghalib' mar gaya par yaad aata hai",
+    "Wo har ik baat par kehna ki yun hota to kya hota"
+   ],
+   "meaning": "Ghalib ko gaye zamaana ho gaya, par uska har baat pe ye kehna yaad aata hai — 'aisa hota to kya hota?'",
+   "glossary": [
+    [
+     "मुद्दत",
+     "muddat",
+     "lamba waqt"
+    ]
+   ]
+  },
+  {
+   "id": "mir-006",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "दिखाई दिए यूँ कि बे-ख़ुद किया",
+    "हमें आप से भी जुदा कर चले"
+   ],
+   "roman": [
+    "Dikhaai diye yun ki be-khud kiya",
+    "Hamein aap se bhi juda kar chale"
+   ],
+   "meaning": "Tum aise nazar aaye ki hum hosh kho baithe — humein khud se bhi alag kar gaye.",
+   "glossary": [
+    [
+     "बे-ख़ुद",
+     "be-khud",
+     "khud se bekhabar"
+    ],
+    [
+     "जुदा",
+     "juda",
+     "alag"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-022",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "intezaar",
+   "hi": [
+    "आह को चाहिए इक उम्र असर होने तक",
+    "कौन जीता है तिरी ज़ुल्फ़ के सर होने तक"
+   ],
+   "roman": [
+    "Aah ko chaahiye ik umr asar hone tak",
+    "Kaun jeeta hai teri zulf ke sar hone tak"
+   ],
+   "meaning": "Dil ki aah ko asar dikhane mein poori umr lagti hai — aur tujhe jeet paane tak kaun zinda rehta hai?",
+   "glossary": [
+    [
+     "असर",
+     "asar",
+     "prabhaav"
+    ],
+    [
+     "सर होना",
+     "sar hona",
+     "jeet liya jaana"
+    ]
+   ]
+  },
+  {
+   "id": "iqbal-002",
+   "poet": "iqbal",
+   "form": "sher",
+   "mood": "ruhaniyat",
+   "hi": [
+    "लब पे आती है दुआ बन के तमन्ना मेरी",
+    "ज़िंदगी शम्अ की सूरत हो ख़ुदाया मेरी"
+   ],
+   "roman": [
+    "Lab pe aati hai dua ban ke tamanna meri",
+    "Zindagi shama ki soorat ho Khudaaya meri"
+   ],
+   "meaning": "Meri tamanna dua ban kar honthon pe aati hai — ae Khuda, meri zindagi shama jaisi ho, jo jal kar roshni de.",
+   "glossary": [
+    [
+     "शम्अ",
+     "shama",
+     "mombatti, diya"
+    ],
+    [
+     "ख़ुदाया",
+     "Khudaaya",
+     "ae Khuda"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-023",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "intezaar",
+   "hi": [
+    "हम ने माना कि तग़ाफ़ुल न करोगे लेकिन",
+    "ख़ाक हो जाएँगे हम तुम को ख़बर होने तक"
+   ],
+   "roman": [
+    "Hum ne maana ki taghaaful na karoge lekin",
+    "Khaak ho jaayenge hum tum ko khabar hone tak"
+   ],
+   "meaning": "Maana tum anjaan nahi banoge, lekin jab tak tumhe khabar hogi, hum mitti ho chuke honge.",
+   "glossary": [
+    [
+     "तग़ाफ़ुल",
+     "taghaaful",
+     "anjaan banna"
+    ],
+    [
+     "ख़ाक",
+     "khaak",
+     "mitti"
+    ]
+   ]
+  },
+  {
+   "id": "zauq-002",
+   "poet": "zauq",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "अब तो घबरा के ये कहते हैं कि मर जाएँगे",
+    "मर के भी चैन न पाया तो किधर जाएँगे"
+   ],
+   "roman": [
+    "Ab to ghabra ke ye kehte hain ki mar jaayenge",
+    "Mar ke bhi chain na paaya to kidhar jaayenge"
+   ],
+   "meaning": "Ghabra kar kehte hain ki mar jaayenge — par marne ke baad bhi chain na mila, to kahaan jaayenge?",
+   "glossary": [
+    [
+     "चैन",
+     "chain",
+     "sukoon"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-024",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "adab",
+   "hi": [
+    "रेख़्ते के तुम्हीं उस्ताद नहीं हो 'ग़ालिब'",
+    "कहते हैं अगले ज़माने में कोई 'मीर' भी था"
+   ],
+   "roman": [
+    "Rekhte ke tumhin ustaad nahin ho 'Ghalib'",
+    "Kehte hain agle zamaane mein koi 'Mir' bhi tha"
+   ],
+   "meaning": "Ghalib, sirf tum hi Urdu shayari ke ustaad nahi — kehte hain pichhle zamaane mein ek Mir bhi tha. Ek ustaad ka doosre ustaad ko salaam.",
+   "glossary": [
+    [
+     "रेख़्ता",
+     "Rekhta",
+     "Urdu ka purana naam"
+    ],
+    [
+     "अगले ज़माने",
+     "agle zamaane",
+     "beete daur mein"
+    ]
+   ]
+  },
+  {
+   "id": "rahim-003",
+   "poet": "rahim",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "जो रहीम उत्तम प्रकृति, का करि सकत कुसंग",
+    "चंदन विष ब्यापत नहीं, लिपटे रहत भुजंग"
+   ],
+   "roman": [
+    "Jo Rahim uttam prakriti, ka kari sakat kusang",
+    "Chandan vish byaapat nahin, lipte rahat bhujang"
+   ],
+   "meaning": "Jiska swabhaav achha hai, bure saath ka uspe asar nahi hota — chandan pe saanp lipte rehte hain, par zehar nahi chadhta.",
+   "glossary": [
+    [
+     "कुसंग",
+     "kusang",
+     "bura saath"
+    ],
+    [
+     "भुजंग",
+     "bhujang",
+     "saanp"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-025",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "zindagi",
+   "hi": [
+    "क़ैद-ए-हयात ओ बंद-ए-ग़म अस्ल में दोनों एक हैं",
+    "मौत से पहले आदमी ग़म से नजात पाए क्यूँ"
+   ],
+   "roman": [
+    "Qaid-e-hayaat o band-e-gham asl mein donon ek hain",
+    "Maut se pehle aadmi gham se najaat paaye kyun"
+   ],
+   "meaning": "Zindagi ki qaid aur gham ki bedi asal mein ek hi hain. To maut se pehle gham se chhutkaara kaise mile?",
+   "glossary": [
+    [
+     "हयात",
+     "hayaat",
+     "zindagi"
+    ],
+    [
+     "नजात",
+     "najaat",
+     "chhutkaara"
+    ]
+   ]
+  },
+  {
+   "id": "mir-007",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "इश्क़ इक 'मीर' भारी पत्थर है",
+    "कब ये तुझ ना-तवाँ से उठता है"
+   ],
+   "roman": [
+    "Ishq ik 'Mir' bhaari patthar hai",
+    "Kab ye tujh naa-tawaan se uthta hai"
+   ],
+   "meaning": "Mir, ishq ek bhaari patthar hai — tujh jaise kamzor se ye kahaan uthega?",
+   "glossary": [
+    [
+     "ना-तवाँ",
+     "naa-tawaan",
+     "kamzor"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-026",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "तिरे वादे पर जिए हम तो ये जान झूट जाना",
+    "कि ख़ुशी से मर न जाते अगर ए'तिबार होता"
+   ],
+   "roman": [
+    "Tere waade par jiye hum to ye jaan jhooth jaana",
+    "Ki khushi se mar na jaate agar aitbaar hota"
+   ],
+   "meaning": "Hum tere vaade ke sahaare jiye — par ye mat samajhna ki yakeen tha. Yakeen hota, to khushi se hi mar jaate.",
+   "glossary": [
+    [
+     "ए'तिबार",
+     "aitbaar",
+     "bharosa"
+    ]
+   ]
+  },
+  {
+   "id": "dagh-003",
+   "poet": "dagh",
+   "form": "sher",
+   "mood": "adab",
+   "hi": [
+    "उर्दू है जिस का नाम हमीं जानते हैं 'दाग़'",
+    "हिन्दोस्ताँ में धूम हमारी ज़बाँ की है"
+   ],
+   "roman": [
+    "Urdu hai jis ka naam hamin jaante hain 'Daagh'",
+    "Hindostaan mein dhoom hamaari zabaan ki hai"
+   ],
+   "meaning": "Urdu naam ki zabaan ko asal mein hum hi jaante hain, Daagh — aur poore Hindustan mein isi zabaan ki dhoom hai.",
+   "glossary": [
+    [
+     "ज़बाँ",
+     "zabaan",
+     "bhasha"
+    ],
+    [
+     "धूम",
+     "dhoom",
+     "shohrat, charcha"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-027",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "दर्द मिन्नत-कश-ए-दवा न हुआ",
+    "मैं न अच्छा हुआ बुरा न हुआ"
+   ],
+   "roman": [
+    "Dard minnat-kash-e-dawa na hua",
+    "Main na achha hua bura na hua"
+   ],
+   "meaning": "Mera dard kisi dawa ka mohtaaj nahi bana. Main theek nahi hua — to kya bura hua? Dard ko apnaane ka andaaz.",
+   "glossary": [
+    [
+     "मिन्नत-कश",
+     "minnat-kash",
+     "ehsaan uthaane wala"
+    ]
+   ]
+  },
+  {
+   "id": "mir-008",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "yaad",
+   "hi": [
+    "अब तो जाते हैं बुत-कदे से 'मीर'",
+    "फिर मिलेंगे अगर ख़ुदा लाया"
+   ],
+   "roman": [
+    "Ab to jaate hain but-kade se 'Mir'",
+    "Phir milenge agar Khuda laaya"
+   ],
+   "meaning": "Mir, ab to hum is mehfil se ja rahe hain — Khuda ne chaha to phir milenge.",
+   "glossary": [
+    [
+     "बुत-कदा",
+     "but-kada",
+     "mandir; yahan: mehboob ki mehfil"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-028",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "naseehat",
+   "hi": [
+    "न सुनो गर बुरा कहे कोई",
+    "न कहो गर बुरा करे कोई"
+   ],
+   "roman": [
+    "Na suno gar bura kahe koi",
+    "Na kaho gar bura kare koi"
+   ],
+   "meaning": "Koi bura kahe to dil pe mat lo, koi bura kare to usse bura mat kaho. Seedhi si zindagi ki seekh.",
+   "glossary": [
+    [
+     "गर",
+     "gar",
+     "agar"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-006",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "ruhaniyat",
+   "hi": [
+    "दुख में सुमिरन सब करे, सुख में करे न कोय",
+    "जो सुख में सुमिरन करे, तो दुख काहे को होय"
+   ],
+   "roman": [
+    "Dukh mein sumiran sab kare, sukh mein kare na koy",
+    "Jo sukh mein sumiran kare, to dukh kaahe ko hoy"
+   ],
+   "meaning": "Dukh mein sab Bhagwan ko yaad karte hain, sukh mein koi nahi. Jo sukh mein bhi yaad rakhe, use dukh kyon aaye?",
+   "glossary": [
+    [
+     "सुमिरन",
+     "sumiran",
+     "yaad karna, bhajan"
+    ],
+    [
+     "काहे",
+     "kaahe",
+     "kyon"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-029",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "zindagi",
+   "hi": [
+    "बाज़ीचा-ए-अतफ़ाल है दुनिया मिरे आगे",
+    "होता है शब-ओ-रोज़ तमाशा मिरे आगे"
+   ],
+   "roman": [
+    "Baazeecha-e-atfaal hai duniya mere aage",
+    "Hota hai shab-o-roz tamaasha mere aage"
+   ],
+   "meaning": "Ye duniya mere liye bachchon ke khel ka maidaan hai — din raat bas tamasha chalta rehta hai mere saamne.",
+   "glossary": [
+    [
+     "बाज़ीचा-ए-अतफ़ाल",
+     "baazeecha-e-atfaal",
+     "bachchon ka khel"
+    ],
+    [
+     "शब-ओ-रोज़",
+     "shab-o-roz",
+     "din-raat"
+    ]
+   ]
+  },
+  {
+   "id": "mir-009",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "देख तो दिल कि जाँ से उठता है",
+    "ये धुआँ सा कहाँ से उठता है"
+   ],
+   "roman": [
+    "Dekh to dil ki jaan se uthta hai",
+    "Ye dhuaan sa kahaan se uthta hai"
+   ],
+   "meaning": "Zara dekho to — ye dhuaan sa kahaan se uth raha hai, dil se ya jaan se? Andar kuchh jal raha hai.",
+   "glossary": [
+    [
+     "जाँ",
+     "jaan",
+     "jaan, praan"
+    ],
+    [
+     "धुआँ",
+     "dhuaan",
+     "dhuaan"
+    ]
+   ]
+  },
+  {
+   "id": "dagh-004",
+   "poet": "dagh",
+   "form": "sher",
+   "mood": "shokhi",
+   "hi": [
+    "हज़ारों काम मोहब्बत में हैं मज़े के 'दाग़'",
+    "जो लोग कुछ नहीं करते कमाल करते हैं"
+   ],
+   "roman": [
+    "Hazaaron kaam mohabbat mein hain maze ke 'Daagh'",
+    "Jo log kuchh nahin karte kamaal karte hain"
+   ],
+   "meaning": "Mohabbat mein hazaaron mazedaar kaam hain, Daagh — aur jo log 'kuchh nahi karte', wahi kamaal kar jaate hain.",
+   "glossary": [
+    [
+     "कमाल",
+     "kamaal",
+     "adbhut kaam"
+    ]
+   ]
+  },
+  {
+   "id": "rahim-004",
+   "poet": "rahim",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "रहिमन देखि बड़ेन को, लघु न दीजिए डारि",
+    "जहाँ काम आवे सुई, कहा करे तरवारि"
+   ],
+   "roman": [
+    "Rahiman dekhi baden ko, laghu na deejiye daari",
+    "Jahaan kaam aave sui, kaha kare tarvaari"
+   ],
+   "meaning": "Badi cheezein dekh kar chhoti cheez ko mat phenko. Jahaan sui kaam aati hai, wahaan talwaar kya karegi?",
+   "glossary": [
+    [
+     "लघु",
+     "laghu",
+     "chhota"
+    ],
+    [
+     "तरवारि",
+     "tarvaari",
+     "talwaar"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-030",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "इश्क़ से तबीअ'त ने ज़ीस्त का मज़ा पाया",
+    "दर्द की दवा पाई दर्द-ए-बे-दवा पाया"
+   ],
+   "roman": [
+    "Ishq se tabiyat ne zeest ka maza paaya",
+    "Dard ki dawa paayi dard-e-be-dawa paaya"
+   ],
+   "meaning": "Ishq se hi zindagi ka asli maza mila — dard ki dawa bhi mili, aur aisa dard bhi jiski koi dawa nahi.",
+   "glossary": [
+    [
+     "ज़ीस्त",
+     "zeest",
+     "zindagi"
+    ],
+    [
+     "बे-दवा",
+     "be-dawa",
+     "laailaaj"
+    ]
+   ]
+  },
+  {
+   "id": "iqbal-003",
+   "poet": "iqbal",
+   "form": "sher",
+   "mood": "watan",
+   "hi": [
+    "सारे जहाँ से अच्छा हिन्दोस्ताँ हमारा",
+    "हम बुलबुलें हैं इस की ये गुलसिताँ हमारा"
+   ],
+   "roman": [
+    "Saare jahaan se achha Hindostaan hamaara",
+    "Hum bulbulein hain is ki ye gulsitaan hamaara"
+   ],
+   "meaning": "Poori duniya se achha hai humara Hindustan. Hum iski bulbulein hain aur ye humara baagh.",
+   "glossary": [
+    [
+     "गुलसिताँ",
+     "gulsitaan",
+     "baagh"
+    ]
+   ]
+  },
+  {
+   "id": "mir-010",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "yaad",
+   "hi": [
+    "फ़क़ीराना आए सदा कर चले",
+    "मियाँ ख़ुश रहो हम दुआ कर चले"
+   ],
+   "roman": [
+    "Faqeeraana aaye sada kar chale",
+    "Miyaan khush raho hum dua kar chale"
+   ],
+   "meaning": "Faqeer ki tarah aaye, aawaaz lagayi aur chal diye — khush raho, hum dua de kar ja rahe hain.",
+   "glossary": [
+    [
+     "फ़क़ीराना",
+     "faqeeraana",
+     "faqeer ki tarah"
+    ],
+    [
+     "सदा",
+     "sada",
+     "pukaar"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-007",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "बड़ा हुआ तो क्या हुआ, जैसे पेड़ खजूर",
+    "पंथी को छाया नहीं, फल लागे अति दूर"
+   ],
+   "roman": [
+    "Bada hua to kya hua, jaise ped khajoor",
+    "Panthi ko chhaaya nahin, phal laage ati door"
+   ],
+   "meaning": "Khajoor ke ped jaisa bada hone ka kya fayda — na raahi ko chhaaon milti hai, na phal haath aata hai.",
+   "glossary": [
+    [
+     "पंथी",
+     "panthi",
+     "raahi"
+    ],
+    [
+     "अति",
+     "ati",
+     "bahut"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-031",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "yaad",
+   "hi": [
+    "सब कहाँ कुछ लाला-ओ-गुल में नुमायाँ हो गईं",
+    "ख़ाक में क्या सूरतें होंगी कि पिन्हाँ हो गईं"
+   ],
+   "roman": [
+    "Sab kahaan kuchh laala-o-gul mein numaayaan ho gayin",
+    "Khaak mein kya sooratein hongi ki pinhaan ho gayin"
+   ],
+   "meaning": "Sab nahi, bas kuchh hi chehre phoolon mein dikh paaye. Na jaane kitni khoobsurat sooratein mitti mein chhup gayin.",
+   "glossary": [
+    [
+     "लाला-ओ-गुल",
+     "laala-o-gul",
+     "phool"
+    ],
+    [
+     "नुमायाँ",
+     "numaayaan",
+     "zaahir"
+    ],
+    [
+     "पिन्हाँ",
+     "pinhaan",
+     "chhupa hua"
+    ]
+   ]
+  },
+  {
+   "id": "zauq-003",
+   "poet": "zauq",
+   "form": "sher",
+   "mood": "naseehat",
+   "hi": [
+    "ऐ 'ज़ौक़' तकल्लुफ़ में है तकलीफ़ सरासर",
+    "आराम में है वो जो तकल्लुफ़ नहीं करता"
+   ],
+   "roman": [
+    "Ae 'Zauq' takalluf mein hai takleef saraasar",
+    "Aaraam mein hai wo jo takalluf nahin karta"
+   ],
+   "meaning": "Zauq, dikhawe aur formality mein sirf takleef hai. Sukoon mein wahi hai jo bina takalluf ke jeeta hai.",
+   "glossary": [
+    [
+     "तकल्लुफ़",
+     "takalluf",
+     "formality, dikhawa"
+    ],
+    [
+     "सरासर",
+     "saraasar",
+     "poori tarah"
+    ]
+   ]
+  },
+  {
+   "id": "dagh-005",
+   "poet": "dagh",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "तुम्हारा दिल मिरे दिल के बराबर हो नहीं सकता",
+    "वो शीशा हो नहीं सकता ये पत्थर हो नहीं सकता"
+   ],
+   "roman": [
+    "Tumhaara dil mere dil ke baraabar ho nahin sakta",
+    "Wo sheesha ho nahin sakta ye patthar ho nahin sakta"
+   ],
+   "meaning": "Tumhara dil mere dil jaisa nahi ho sakta — woh kabhi sheeshe sa naazuk nahi hoga, aur mera dil kabhi patthar nahi hoga.",
+   "glossary": [
+    [
+     "शीशा",
+     "sheesha",
+     "kaanch"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-032",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "इश्क़ मुझ को नहीं वहशत ही सही",
+    "मेरी वहशत तिरी शोहरत ही सही"
+   ],
+   "roman": [
+    "Ishq mujh ko nahin wahshat hi sahi",
+    "Meri wahshat teri shohrat hi sahi"
+   ],
+   "meaning": "Chalo maan liya mujhe ishq nahi, deewangi hai. Meri ye deewangi tere naam ki shohrat hi sahi.",
+   "glossary": [
+    [
+     "वहशत",
+     "wahshat",
+     "deewangi"
+    ],
+    [
+     "शोहरत",
+     "shohrat",
+     "naam, fame"
+    ]
+   ]
+  },
+  {
+   "id": "dard-001",
+   "poet": "dard",
+   "form": "sher",
+   "mood": "zindagi",
+   "hi": [
+    "ज़िंदगी है या कोई तूफ़ान है",
+    "हम तो इस जीने के हाथों मर चले"
+   ],
+   "roman": [
+    "Zindagi hai ya koi toofaan hai",
+    "Hum to is jeene ke haathon mar chale"
+   ],
+   "meaning": "Ye zindagi hai ya koi toofaan? Hum to jeete jeete hi thak kar mar chale.",
+   "glossary": [
+    [
+     "तूफ़ान",
+     "toofaan",
+     "aandhi"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-008",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "zindagi",
+   "hi": [
+    "माटी कहे कुम्हार से, तू क्या रौंदे मोय",
+    "इक दिन ऐसा आएगा, मैं रौंदूँगी तोय"
+   ],
+   "roman": [
+    "Maati kahe kumhaar se, tu kya raunde moy",
+    "Ik din aisa aayega, main raundoongi toy"
+   ],
+   "meaning": "Mitti kumhaar se kehti hai — aaj tu mujhe kya rondega, ek din aayega jab main tujhe rondungi. Sab ko mitti mein milna hai.",
+   "glossary": [
+    [
+     "मोय",
+     "moy",
+     "mujhe"
+    ],
+    [
+     "तोय",
+     "toy",
+     "tujhe"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-033",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "shokhi",
+   "hi": [
+    "कहाँ मय-ख़ाने का दरवाज़ा 'ग़ालिब' और कहाँ वाइ'ज़",
+    "पर इतना जानते हैं कल वो जाता था कि हम निकले"
+   ],
+   "roman": [
+    "Kahaan mai-khaane ka darwaaza 'Ghalib' aur kahaan waaiz",
+    "Par itna jaante hain kal wo jaata tha ki hum nikle"
+   ],
+   "meaning": "Kahaan sharaabkhaane ka darwaaza aur kahaan upadesh dene wala! Par itna pata hai, kal jab hum nikle to woh andar ja raha tha.",
+   "glossary": [
+    [
+     "मय-ख़ाना",
+     "mai-khaana",
+     "sharaabkhaana"
+    ],
+    [
+     "वाइ'ज़",
+     "waaiz",
+     "upadeshak"
+    ]
+   ]
+  },
+  {
+   "id": "amir-002",
+   "poet": "amir",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "ख़ंजर चले किसी पे तड़पते हैं हम 'अमीर'",
+    "सारे जहाँ का दर्द हमारे जिगर में है"
+   ],
+   "roman": [
+    "Khanjar chale kisi pe tadapte hain hum 'Ameer'",
+    "Saare jahaan ka dard hamaare jigar mein hai"
+   ],
+   "meaning": "Khanjar kisi aur pe chale, tadapte hum hain, Ameer — saari duniya ka dard humare dil mein basa hai.",
+   "glossary": [
+    [
+     "ख़ंजर",
+     "khanjar",
+     "chhura"
+    ],
+    [
+     "जिगर",
+     "jigar",
+     "dil, kaleja"
+    ]
+   ]
+  },
+  {
+   "id": "mir-011",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "जो तुझ बिन न जीने को कहते थे हम",
+    "सो इस अहद को अब वफ़ा कर चले"
+   ],
+   "roman": [
+    "Jo tujh bin na jeene ko kehte the hum",
+    "So is ahd ko ab wafa kar chale"
+   ],
+   "meaning": "Hum kehte the tere bina jee nahi sakte — lo, aaj woh vaada nibha kar ja rahe hain.",
+   "glossary": [
+    [
+     "अहद",
+     "ahd",
+     "vaada"
+    ],
+    [
+     "वफ़ा",
+     "wafa",
+     "nibhaana"
+    ]
+   ]
+  },
+  {
+   "id": "rahim-005",
+   "poet": "rahim",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "रहिमन पानी राखिए, बिन पानी सब सून",
+    "पानी गए न ऊबरे, मोती मानुष चून"
+   ],
+   "roman": [
+    "Rahiman paani raakhiye, bin paani sab soon",
+    "Paani gaye na oobre, moti maanush choon"
+   ],
+   "meaning": "Paani — yaani chamak aur izzat — bacha kar rakho. Moti ki chamak, insaan ki izzat aur aate ka paani gaya, to kuchh nahi bachta.",
+   "glossary": [
+    [
+     "सून",
+     "soon",
+     "soona"
+    ],
+    [
+     "मानुष",
+     "maanush",
+     "insaan"
+    ],
+    [
+     "चून",
+     "choon",
+     "aata"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-034",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "निकलना ख़ुल्द से आदम का सुनते आए हैं लेकिन",
+    "बहुत बे-आबरू हो कर तिरे कूचे से हम निकले"
+   ],
+   "roman": [
+    "Nikalna khuld se Aadam ka sunte aaye hain lekin",
+    "Bahut be-aabroo ho kar tere kooche se hum nikle"
+   ],
+   "meaning": "Aadam ke jannat se nikaale jaane ki kahaani suni thi — par jis be-izzati se hum teri gali se nikle, woh usse bhi badhkar thi.",
+   "glossary": [
+    [
+     "ख़ुल्द",
+     "khuld",
+     "jannat"
+    ],
+    [
+     "बे-आबरू",
+     "be-aabroo",
+     "be-izzat"
+    ],
+    [
+     "कूचा",
+     "koocha",
+     "gali"
+    ]
+   ]
+  },
+  {
+   "id": "akbar-002",
+   "poet": "akbar",
+   "form": "sher",
+   "mood": "shokhi",
+   "hi": [
+    "हम आह भी करते हैं तो हो जाते हैं बदनाम",
+    "वो क़त्ल भी करते हैं तो चर्चा नहीं होता"
+   ],
+   "roman": [
+    "Hum aah bhi karte hain to ho jaate hain badnaam",
+    "Wo qatl bhi karte hain to charcha nahin hota"
+   ],
+   "meaning": "Hum zara si aah bhi bhar dein to badnaam ho jaate hain, aur woh qatl bhi kar dein to koi charcha nahi hoti.",
+   "glossary": [
+    [
+     "चर्चा",
+     "charcha",
+     "baat, discussion"
+    ]
+   ]
+  },
+  {
+   "id": "mir-012",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "zindagi",
+   "hi": [
+    "हस्ती अपनी हबाब की सी है",
+    "ये नुमाइश सराब की सी है"
+   ],
+   "roman": [
+    "Hasti apni habaab ki si hai",
+    "Ye numaaish saraab ki si hai"
+   ],
+   "meaning": "Hamari hasti paani ke bulbule jaisi hai, aur ye saari dikhawat registan ki mareechika jaisi.",
+   "glossary": [
+    [
+     "हबाब",
+     "habaab",
+     "bulbula"
+    ],
+    [
+     "सराब",
+     "saraab",
+     "mareechika, dhokha"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-009",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "जाति न पूछो साधु की, पूछ लीजिए ज्ञान",
+    "मोल करो तलवार का, पड़ा रहन दो म्यान"
+   ],
+   "roman": [
+    "Jaati na poochho saadhu ki, poochh leejiye gyaan",
+    "Mol karo talwaar ka, pada rahan do myaan"
+   ],
+   "meaning": "Saadhu ki jaati mat poochho, uska gyaan poochho. Keemat talwaar ki hoti hai, myaan ki nahi.",
+   "glossary": [
+    [
+     "म्यान",
+     "myaan",
+     "talwaar ka khol"
+    ],
+    [
+     "मोल",
+     "mol",
+     "keemat"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-035",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "naseehat",
+   "hi": [
+    "'ग़ालिब' बुरा न मान जो वाइ'ज़ बुरा कहे",
+    "ऐसा भी कोई है कि सब अच्छा कहें जिसे"
+   ],
+   "roman": [
+    "'Ghalib' bura na maan jo waaiz bura kahe",
+    "Aisa bhi koi hai ki sab achha kahen jise"
+   ],
+   "meaning": "Ghalib, koi bura kahe to dil pe mat lo. Aisa kaun hai jise sab achha hi kahein?",
+   "glossary": [
+    [
+     "वाइ'ज़",
+     "waaiz",
+     "upadeshak"
+    ]
+   ]
+  },
+  {
+   "id": "dagh-006",
+   "poet": "dagh",
+   "form": "sher",
+   "mood": "intezaar",
+   "hi": [
+    "ले चला जान मिरी रूठ के जाना तेरा",
+    "ऐसे आने से तो बेहतर था न आना तेरा"
+   ],
+   "roman": [
+    "Le chala jaan meri rooth ke jaana tera",
+    "Aise aane se to behtar tha na aana tera"
+   ],
+   "meaning": "Tera rooth kar chale jaana meri jaan le gaya. Aise aane se to behtar tha tu aata hi nahi.",
+   "glossary": [
+    [
+     "रूठना",
+     "roothna",
+     "naaraaz hona"
+    ]
+   ]
+  },
+  {
+   "id": "iqbal-004",
+   "poet": "iqbal",
+   "form": "sher",
+   "mood": "tanhai",
+   "hi": [
+    "दुनिया की महफ़िलों से उकता गया हूँ या रब",
+    "क्या लुत्फ़ अंजुमन का जब दिल ही बुझ गया हो"
+   ],
+   "roman": [
+    "Duniya ki mehfilon se ukta gaya hoon ya Rab",
+    "Kya lutf anjuman ka jab dil hi bujh gaya ho"
+   ],
+   "meaning": "Ae Khuda, duniya ki mehfilon se mann bhar gaya hai. Jab dil hi bujh jaaye, to mehfil ka kya maza?",
+   "glossary": [
+    [
+     "उकताना",
+     "uktaana",
+     "ub jaana"
+    ],
+    [
+     "अंजुमन",
+     "anjuman",
+     "mehfil"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-036",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "आगे आती थी हाल-ए-दिल पे हँसी",
+    "अब किसी बात पर नहीं आती"
+   ],
+   "roman": [
+    "Aage aati thi haal-e-dil pe hansi",
+    "Ab kisi baat par nahin aati"
+   ],
+   "meaning": "Pehle apne dil ke haal pe hansi aa jaati thi. Ab to kisi baat pe hansi nahi aati.",
+   "glossary": [
+    [
+     "हाल-ए-दिल",
+     "haal-e-dil",
+     "dil ka haal"
+    ]
+   ]
+  },
+  {
+   "id": "tulsi-001",
+   "poet": "tulsi",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "तुलसी मीठे बचन तें, सुख उपजत चहुँ ओर",
+    "बसीकरन इक मंत्र है, परिहरु बचन कठोर"
+   ],
+   "roman": [
+    "Tulsi meethe bachan tein, sukh upajat chahun or",
+    "Baseekaran ik mantra hai, parihar bachan kathor"
+   ],
+   "meaning": "Meethe bol se chaaron taraf sukh phailta hai. Sabka dil jeetne ka yahi ek mantra hai — kathor bol chhod do.",
+   "glossary": [
+    [
+     "चहुँ ओर",
+     "chahun or",
+     "chaaron taraf"
+    ],
+    [
+     "बसीकरन",
+     "baseekaran",
+     "vash mein karna"
+    ],
+    [
+     "परिहरु",
+     "parihar",
+     "chhod do"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-037",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "tanhai",
+   "hi": [
+    "हम वहाँ हैं जहाँ से हम को भी",
+    "कुछ हमारी ख़बर नहीं आती"
+   ],
+   "roman": [
+    "Hum wahaan hain jahaan se hum ko bhi",
+    "Kuchh hamaari khabar nahin aati"
+   ],
+   "meaning": "Hum aisi jagah pahunch gaye hain jahaan se humein khud apni bhi koi khabar nahi milti.",
+   "glossary": [
+    [
+     "ख़बर",
+     "khabar",
+     "pata"
+    ]
+   ]
+  },
+  {
+   "id": "mir-013",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "naseehat",
+   "hi": [
+    "बारे दुनिया में रहो ग़म-ज़दा या शाद रहो",
+    "ऐसा कुछ कर के चलो याँ कि बहुत याद रहो"
+   ],
+   "roman": [
+    "Baare duniya mein raho gham-zada ya shaad raho",
+    "Aisa kuchh kar ke chalo yaan ki bahut yaad raho"
+   ],
+   "meaning": "Duniya mein dukhi raho ya khush — par aisa kuchh kar ke jao ki log tumhe bahut yaad karein.",
+   "glossary": [
+    [
+     "ग़म-ज़दा",
+     "gham-zada",
+     "dukhi"
+    ],
+    [
+     "शाद",
+     "shaad",
+     "khush"
+    ],
+    [
+     "याँ",
+     "yaan",
+     "yahan"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-010",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "ruhaniyat",
+   "hi": [
+    "कस्तूरी कुंडल बसे, मृग ढूँढे बन माहिं",
+    "ऐसे घट घट राम हैं, दुनिया देखे नाहिं"
+   ],
+   "roman": [
+    "Kastoori kundal base, mrig dhoondhe ban maahin",
+    "Aise ghat ghat Ram hain, duniya dekhe naahin"
+   ],
+   "meaning": "Kasturi hiran ki apni naabhi mein hai, par woh jungle mein dhoondhta phirta hai. Waise hi Ram har dil mein hain, duniya dekh nahi paati.",
+   "glossary": [
+    [
+     "कस्तूरी",
+     "kastoori",
+     "khushboo wala padarth"
+    ],
+    [
+     "मृग",
+     "mrig",
+     "hiran"
+    ],
+    [
+     "घट",
+     "ghat",
+     "sharir, dil"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-038",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "shokhi",
+   "hi": [
+    "हर एक बात पे कहते हो तुम कि तू क्या है",
+    "तुम्हीं कहो कि ये अंदाज़-ए-गुफ़्तुगू क्या है"
+   ],
+   "roman": [
+    "Har ek baat pe kehte ho tum ki tu kya hai",
+    "Tumhin kaho ki ye andaaz-e-guftagu kya hai"
+   ],
+   "meaning": "Har baat pe tum kehte ho 'tu hai kya?' — ab tum hi batao, baat karne ka ye kaunsa tareeqa hai?",
+   "glossary": [
+    [
+     "अंदाज़-ए-गुफ़्तुगू",
+     "andaaz-e-guftagu",
+     "baat karne ka dhang"
+    ]
+   ]
+  },
+  {
+   "id": "dard-002",
+   "poet": "dard",
+   "form": "sher",
+   "mood": "naseehat",
+   "hi": [
+    "तोहमतें चंद अपने ज़िम्मे धर चले",
+    "जिस लिए आए थे सो हम कर चले"
+   ],
+   "roman": [
+    "Tohmatein chand apne zimme dhar chale",
+    "Jis liye aaye the so hum kar chale"
+   ],
+   "meaning": "Kuchh ilzaam apne sir le kar chale — par jis kaam ke liye duniya mein aaye the, woh kar chale.",
+   "glossary": [
+    [
+     "तोहमत",
+     "tohmat",
+     "ilzaam"
+    ],
+    [
+     "चंद",
+     "chand",
+     "kuchh"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-039",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "tanhai",
+   "hi": [
+    "रहिए अब ऐसी जगह चल कर जहाँ कोई न हो",
+    "हम-सुख़न कोई न हो और हम-ज़बाँ कोई न हो"
+   ],
+   "roman": [
+    "Rahiye ab aisi jagah chal kar jahaan koi na ho",
+    "Ham-sukhan koi na ho aur ham-zabaan koi na ho"
+   ],
+   "meaning": "Ab aisi jagah chal kar rahein jahaan koi na ho — na koi baat karne wala, na koi apni zabaan samajhne wala.",
+   "glossary": [
+    [
+     "हम-सुख़न",
+     "ham-sukhan",
+     "baat karne wala saathi"
+    ],
+    [
+     "हम-ज़बाँ",
+     "ham-zabaan",
+     "ek zabaan wala"
+    ]
+   ]
+  },
+  {
+   "id": "rahim-006",
+   "poet": "rahim",
+   "form": "doha",
+   "mood": "naseehat",
+   "hi": [
+    "बिगरी बात बनै नहीं, लाख करौ किन कोय",
+    "रहिमन फाटे दूध को, मथे न माखन होय"
+   ],
+   "roman": [
+    "Bigari baat banai nahin, laakh karau kin koy",
+    "Rahiman phaate doodh ko, mathe na maakhan hoy"
+   ],
+   "meaning": "Bigdi baat laakh koshish se bhi nahi banti — jaise phate doodh ko kitna bhi matho, makkhan nahi nikalta.",
+   "glossary": [
+    [
+     "मथना",
+     "mathna",
+     "bilona"
+    ],
+    [
+     "माखन",
+     "maakhan",
+     "makkhan"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-040",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "intezaar",
+   "hi": [
+    "मेहरबाँ हो के बुला लो मुझे चाहो जिस वक़्त",
+    "मैं गया वक़्त नहीं हूँ कि फिर आ भी न सकूँ"
+   ],
+   "roman": [
+    "Mehrbaan ho ke bula lo mujhe chaaho jis waqt",
+    "Main gaya waqt nahin hoon ki phir aa bhi na sakoon"
+   ],
+   "meaning": "Jab chaaho pyaar se bula lena — main beeta hua waqt nahi hoon jo laut kar na aa sake.",
+   "glossary": [
+    [
+     "मेहरबाँ",
+     "mehrbaan",
+     "pyaar se, dayalu"
+    ]
+   ]
+  },
+  {
+   "id": "nazeer-002",
+   "poet": "nazeer",
+   "form": "sher",
+   "mood": "naseehat",
+   "hi": [
+    "कलजुग नहीं कर-जुग है ये याँ दिन को दे और रात ले",
+    "क्या ख़ूब सौदा नक़्द है इस हाथ दे उस हाथ ले"
+   ],
+   "roman": [
+    "Kaljug nahin kar-jug hai ye yaan din ko de aur raat le",
+    "Kya khoob sauda naqd hai is haath de us haath le"
+   ],
+   "meaning": "Ye kalyug nahi, karmon ka yug hai — jo karoge wahi paoge. Kya khoob nagad sauda hai: is haath do, us haath lo.",
+   "glossary": [
+    [
+     "कर-जुग",
+     "kar-jug",
+     "karmon ka yug"
+    ],
+    [
+     "नक़्द",
+     "naqd",
+     "nagad, turant"
+    ]
+   ]
+  },
+  {
+   "id": "mir-014",
+   "poet": "mir",
+   "form": "sher",
+   "mood": "dard",
+   "hi": [
+    "शाम से कुछ बुझा सा रहता है",
+    "दिल हुआ है चराग़ मुफ़लिस का"
+   ],
+   "roman": [
+    "Shaam se kuchh bujha sa rehta hai",
+    "Dil hua hai charaagh muflis ka"
+   ],
+   "meaning": "Shaam hote hi dil bujha bujha sa rehta hai — jaise kisi gareeb ka diya, jismein tel bhi kam ho.",
+   "glossary": [
+    [
+     "चराग़",
+     "charaagh",
+     "diya"
+    ],
+    [
+     "मुफ़लिस",
+     "muflis",
+     "gareeb"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-041",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "tanhai",
+   "hi": [
+    "कोई वीरानी सी वीरानी है",
+    "दश्त को देख के घर याद आया"
+   ],
+   "roman": [
+    "Koi veeraani si veeraani hai",
+    "Dasht ko dekh ke ghar yaad aaya"
+   ],
+   "meaning": "Kya ajeeb veeraani hai — registan ko dekh kar apna ghar yaad aa gaya. Ghar bhi utna hi suna hai.",
+   "glossary": [
+    [
+     "वीरानी",
+     "veeraani",
+     "sunaapan"
+    ],
+    [
+     "दश्त",
+     "dasht",
+     "registan, jungle"
+    ]
+   ]
+  },
+  {
+   "id": "kabir-011",
+   "poet": "kabir",
+   "form": "doha",
+   "mood": "zindagi",
+   "hi": [
+    "चलती चक्की देख कर, दिया कबीरा रोय",
+    "दो पाटन के बीच में, साबुत बचा न कोय"
+   ],
+   "roman": [
+    "Chalti chakki dekh kar, diya Kabira roy",
+    "Do paatan ke beech mein, saabut bacha na koy"
+   ],
+   "meaning": "Chalti chakki dekh kar Kabir ro pade — do paaton ke beech koi daana saabut nahi bachta. Waqt sabko pees deta hai.",
+   "glossary": [
+    [
+     "पाट",
+     "paat",
+     "chakki ka patthar"
+    ],
+    [
+     "साबुत",
+     "saabut",
+     "sahi salaamat"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-042",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "ishq",
+   "hi": [
+    "वो आए घर में हमारे ख़ुदा की क़ुदरत है",
+    "कभी हम उन को कभी अपने घर को देखते हैं"
+   ],
+   "roman": [
+    "Wo aaye ghar mein hamaare Khuda ki qudrat hai",
+    "Kabhi hum un ko kabhi apne ghar ko dekhte hain"
+   ],
+   "meaning": "Woh humare ghar aaye — ye to Khuda ka karishma hai! Kabhi unhe dekhte hain, kabhi apne ghar ko, yakeen hi nahi hota.",
+   "glossary": [
+    [
+     "क़ुदरत",
+     "qudrat",
+     "karishma"
+    ]
+   ]
+  },
+  {
+   "id": "zauq-004",
+   "poet": "zauq",
+   "form": "sher",
+   "mood": "zindagi",
+   "hi": [
+    "कम होंगे इस बिसात पे हम जैसे बद-क़िमार",
+    "जो चाल हम चले सो निहायत बुरी चले"
+   ],
+   "roman": [
+    "Kam honge is bisaat pe hum jaise bad-qimaar",
+    "Jo chaal hum chale so nihaayat buri chale"
+   ],
+   "meaning": "Zindagi ki is bisaat pe hum jaise bure khiladi kam honge — jo bhi chaal chali, sabse buri chali.",
+   "glossary": [
+    [
+     "बिसात",
+     "bisaat",
+     "shatranj ki bichhaat"
+    ],
+    [
+     "बद-क़िमार",
+     "bad-qimaar",
+     "bura juaari"
+    ],
+    [
+     "निहायत",
+     "nihaayat",
+     "bahut"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-043",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "husn",
+   "hi": [
+    "दिल से तिरी निगाह जिगर तक उतर गई",
+    "दोनों को इक अदा में रज़ामंद कर गई"
+   ],
+   "roman": [
+    "Dil se teri nigaah jigar tak utar gayi",
+    "Donon ko ik ada mein razaamand kar gayi"
+   ],
+   "meaning": "Teri ek nazar dil se hote hue jigar tak utar gayi — ek hi ada mein dono ko raazi kar gayi.",
+   "glossary": [
+    [
+     "निगाह",
+     "nigaah",
+     "nazar"
+    ],
+    [
+     "अदा",
+     "ada",
+     "andaaz"
+    ],
+    [
+     "रज़ामंद",
+     "razaamand",
+     "raazi"
+    ]
+   ]
+  },
+  {
+   "id": "rahim-007",
+   "poet": "rahim",
+   "form": "doha",
+   "mood": "umeed",
+   "hi": [
+    "रहिमन बिपदा हू भली, जो थोरे दिन होय",
+    "हित अनहित या जगत में, जानि परत सब कोय"
+   ],
+   "roman": [
+    "Rahiman bipada hu bhali, jo thore din hoy",
+    "Hit anhit ya jagat mein, jaani parat sab koy"
+   ],
+   "meaning": "Thode din ki musibat bhi achhi hoti hai — isi mein pata chalta hai duniya mein kaun apna hai aur kaun paraya.",
+   "glossary": [
+    [
+     "बिपदा",
+     "bipada",
+     "musibat"
+    ],
+    [
+     "हित अनहित",
+     "hit anhit",
+     "apna-paraya"
+    ]
+   ]
+  },
+  {
+   "id": "dagh-007",
+   "poet": "dagh",
+   "form": "sher",
+   "mood": "yaad",
+   "hi": [
+    "न जाना कि दुनिया से जाता है कोई",
+    "बहुत देर की मेहरबाँ आते आते"
+   ],
+   "roman": [
+    "Na jaana ki duniya se jaata hai koi",
+    "Bahut der ki mehrbaan aate aate"
+   ],
+   "meaning": "Tumne jaana hi nahi ki koi duniya se ja raha hai — ae mehrbaan, aate aate bahut der kar di.",
+   "glossary": [
+    [
+     "मेहरबाँ",
+     "mehrbaan",
+     "pyaara, dayalu"
+    ]
+   ]
+  },
+  {
+   "id": "ghalib-044",
+   "poet": "ghalib",
+   "form": "sher",
+   "mood": "shokhi",
+   "hi": [
+    "थी ख़बर गर्म कि 'ग़ालिब' के उड़ेंगे पुर्ज़े",
+    "देखने हम भी गए थे प तमाशा न हुआ"
+   ],
+   "roman": [
+    "Thi khabar garm ki 'Ghalib' ke udenge purze",
+    "Dekhne hum bhi gaye the pa tamaasha na hua"
+   ],
+   "meaning": "Khabar garm thi ki aaj Ghalib ki dhajjiyan udengi. Hum bhi dekhne gaye the — par koi tamasha hua hi nahi. Khud pe mazedaar tanz.",
+   "glossary": [
+    [
+     "पुर्ज़े उड़ना",
+     "purze udna",
+     "dhajjiyan udna"
+    ],
+    [
+     "प",
+     "pa",
+     "par, lekin"
+    ]
+   ]
+  }
+ ]
 }

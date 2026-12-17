@@ -57,7 +57,7 @@ def render_item(item: dict, poets: dict, cfg: dict, outdir: Path, make_post: boo
     html, tl = build_html(item, poet, cfg, "reel", extra)
     total = tl["end"]
     music = outdir / "music.wav"
-    make_music(item["id"], item["mood"], total, str(music))
+    make_music(item.get("seed", item["id"]), item["mood"], total, str(music))
 
     video = outdir / f"{item['id']}.mp4"
     cover = outdir / f"{item['id']}_cover.jpg"

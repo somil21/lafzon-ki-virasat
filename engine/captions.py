@@ -69,7 +69,7 @@ def hashtags(item: dict, poet: dict, cfg: dict) -> list[str]:
 
 
 def build(item: dict, poet: dict, cfg: dict) -> dict:
-    rnd = random.Random(int(hashlib.md5(item["id"].encode()).hexdigest()[:8], 16))
+    rnd = random.Random(int(hashlib.md5(item.get("seed", item["id"]).encode()).hexdigest()[:8], 16))
     hook = rnd.choice(HOOKS.get(item["mood"], HOOKS["zindagi"])).format(age=_age(poet))
     gloss = " · ".join(f"{g[1]} = {g[2]}" for g in item.get("glossary", []))
     kind = "Doha" if item.get("form") == "doha" else "Sher"

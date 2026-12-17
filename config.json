@@ -19,6 +19,8 @@
   },
   "audio_name": "{raga} tanpura · {page_name}",
   "label_ai_art": true,
+  "smart_queue": true,
+  "recycle_after_days": 90,
   "youtube_mode": "make",
   "youtube_privacy": "public",
   "youtube_category_id": "22",
@@ -27,6 +29,8 @@
     "youtube_mode": "\"make\" = free automatic upload through Make.com (see README). \"api\" = direct upload, only after Google approves your API audit.",
     "stories": "Each day the Reel also goes up as a Story on Instagram and Facebook at the same time. YouTube has no Stories.",
     "audio_name": "Name shown for the Reel's music on Instagram. {raga} becomes e.g. Raag Yaman.",
-    "label_ai_art": "Adds Meta's 'AI info' label to posts that use your AI-made paintings."
+    "label_ai_art": "Adds Meta's 'AI info' label to posts that use your AI-made paintings.",
+    "smart_queue": "Once a week the bot reads Instagram saves/shares and posts more of the moods that do best.",
+    "recycle_after_days": "When every shayari has been posted, the oldest come back after this many days with a new design."
   }
 }

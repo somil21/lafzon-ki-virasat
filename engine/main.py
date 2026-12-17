@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import captions                      # noqa: E402
+import insights                      # noqa: E402
 import publishers                    # noqa: E402
 from render import render_item       # noqa: E402
 from templates import MOOD_THEME, ROOT  # noqa: E402
@@ -39,15 +40,35 @@ def pending(data, state):
     return [it for it in data["items"] if it["id"] not in done]
 
 
-def pick_next(data, state, count=1):
-    """Next items in library order, avoiding the same poet and mood back to back."""
-    queue = pending(data, state)
+def recyclable(data, state, cfg):
+    """When every shayari has been posted, start again with the ones posted longest ago
+    (at least recycle_after_days back), each with a new seed so the design, painting crop,
+    music and caption hook all come out different."""
+    min_days = int(cfg.get("recycle_after_days", 90))
+    last, count = {}, {}
+    for p in state["posted"]:
+        when = dt.date.fromisoformat(p["at"][:10]) if p.get("at") else dt.date(2000, 1, 1)
+        last[p["id"]] = max(last.get(p["id"], when), when)
+        count[p["id"]] = count.get(p["id"], 0) + 1
+    today = dt.datetime.now(IST).date()
+    old = [it for it in data["items"] if it["id"] in last and (today - last[it["id"]]).days >= min_days]
+    old.sort(key=lambda it: last[it["id"]])
+    return [{**it, "seed": f"{it['id']}#c{count[it['id']]}", "cycle": count[it["id"]]} for it in old]
+
+
+def pick_next(data, state, count=1, cfg=None):
+    """Next items: library order, never the same poet or mood two days running, and
+    (once Instagram stats are in) leaning towards the moods people save and share most."""
+    cfg = cfg or {}
+    queue = pending(data, state) or recyclable(data, state, cfg)
+    weights = state.get("tuning", {}).get("mood_weight", {})
     last = state["posted"][-1] if state["posted"] else {}
     last_poet, last_mood = last.get("poet"), last.get("mood")
     chosen = []
     while queue and len(chosen) < count:
-        pick = next((it for it in queue if it["poet"] != last_poet and it["mood"] != last_mood), None) \
-            or next((it for it in queue if it["poet"] != last_poet), None) or queue[0]
+        cands = ([it for it in queue if it["poet"] != last_poet and it["mood"] != last_mood][:8]
+                 or [it for it in queue if it["poet"] != last_poet][:8] or queue[:1])
+        pick = max(cands, key=lambda it: (weights.get(it["mood"], 1.0), -queue.index(it)))
         chosen.append(pick)
         queue.remove(pick)
         last_poet, last_mood = pick["poet"], pick["mood"]
@@ -86,6 +107,11 @@ def audio_name(item: dict, cfg: dict) -> str | None:
     return pattern.format(raga=RAGA_NAMES.get(raga, raga.title()), page_name=cfg["page_name"])
 
 
+def save_state(state: dict):
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+
+
 def write_meta(outdir: Path, cap: dict):
     (outdir / "caption_instagram.txt").write_text(cap["instagram"], encoding="utf-8")
     (outdir / "youtube_title.txt").write_text(cap["youtube_title"], encoding="utf-8")
@@ -100,9 +126,12 @@ def cmd_run(args):
         if not items:
             sys.exit(f"no item with id {args.id}")
     else:
-        items = pick_next(data, state, cfg.get("posts_per_run", 1))
+        if not args.dry_run and insights.maybe_tune(state, cfg):
+            save_state(state)
+        items = pick_next(data, state, cfg.get("posts_per_run", 1), cfg)
     if not items:
-        sys.exit("Library finished — add more entries to data/shayari.json")
+        sys.exit("Nothing to post: every shayari was posted in the last "
+                 f"{cfg.get('recycle_after_days', 90)} days — add more to data/shayari.json")
 
     enabled = [p for p, on in cfg["platforms"].items() if on]
     any_fail = False
@@ -153,6 +182,8 @@ def cmd_run(args):
         # 2) wait for the post time, then go live everywhere together
         wait_for_post_time(cfg)
         result = {"id": item["id"], "poet": item["poet"], "mood": item["mood"]}
+        if item.get("cycle"):
+            result["cycle"] = item["cycle"]
         for job, prep in prepared.items():
             try:
                 if job in ("instagram", "instagram_story"):
@@ -180,19 +211,21 @@ def cmd_run(args):
         any_fail = any_fail or failed
         if ok:
             state["posted"].append(result)
-            STATE.parent.mkdir(exist_ok=True)
-            STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+            save_state(state)
+            insights.summary(f"## Posted today\n\n**{item['id']}** ({poet['en']}, {item['mood']}): "
+                             + ", ".join(k for k in result if k not in ("id", "poet", "mood", "at", "cycle")))
     left = len(pending(data, state))
-    print(f"\n{left} items left in the library.")
-    if left < 10:
-        print("WARNING: fewer than 10 items left — add more to data/shayari.json")
+    if left:
+        print(f"\n{left} shayari not posted yet.")
+    else:
+        print("\nEvery shayari has been posted once; the bot is now re-posting the oldest ones with fresh designs.")
     if any_fail and not args.dry_run:
         sys.exit(1)        # makes the GitHub run red so you get an email
 
 
 def cmd_batch(args):
     data, cfg, state = load()
-    items = pick_next(data, state, args.count)
+    items = pick_next(data, state, args.count, cfg)
     for i, item in enumerate(items, 1):
         outdir = ROOT / "out" / "batch" / f"{i:02d}_{item['id']}"
         render_item(item, data["poets"], cfg, outdir)

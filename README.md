@@ -12,14 +12,14 @@ Page names, bios and channel descriptions to paste in once are in **PROFILE-TEXT
 
 It starts at about 5:07 PM, renders and uploads everything, then waits and goes live at exactly 6:00 PM.
 
-Cost: ₹0. Runs on GitHub's free runners and Make.com's free plan. Your time: ~5 hours a week for comments, voice notes and new content.
+Cost: ₹0. Runs on GitHub's free runners and Make.com's free plan. Your time: about 15 minutes a day replying to comments. Everything else runs by itself.
 
 ---
 
 ## Folder map
 
 ```
-data/shayari.json        the content library (57 classic pieces to start)
+data/shayari.json        the content library (103 classic pieces from 14 poets)
 config.json              page name, handle, hashtag, post time (18:00), platforms, Stories on/off, audio name
 PROFILE-TEXT.md          names, bios and descriptions for Instagram, Facebook and YouTube (paste once)
 engine/main.py           run | batch | status | check
@@ -27,6 +27,7 @@ engine/templates.py      the visual designs
 engine/music.py          the music generator
 engine/captions.py       captions, hashtags, YouTube titles
 engine/publishers.py     Instagram / Facebook / YouTube upload code
+engine/insights.py       learns from Instagram saves/shares every week and tunes what gets posted next
 engine/brand.py          makes profile picture, YouTube banner, Facebook cover from your painting
 assets/art/              your paintings + art.json (which moods use which painting)
 voice/                   optional: your own recitation, named <id>.m4a
@@ -53,7 +54,7 @@ state/posted.json        what has been posted (the bot updates it)
 1. Go to **developers.facebook.com** → My Apps → **Create App** → choose the use case for managing a Page / Instagram content (type *Business*). Name it e.g. "Lafzon Bot".
 2. In the app, add the **Instagram** product → *API setup with Facebook login*.
 3. Open **Tools → Graph API Explorer**. Select your app. Click *Get User Access Token* and tick:
-   `pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, business_management`.
+   `pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, instagram_manage_insights, business_management`.
    Approve the pop-up and choose your Page + Instagram account.
 4. Make the token long-lived: open in your browser (fill the 3 values from App settings → Basic and the Explorer):
    `https://graph.facebook.com/v26.0/oauth/access_token?grant_type=fb_exchange_token&client_id=APP_ID&client_secret=APP_SECRET&fb_exchange_token=SHORT_TOKEN`
@@ -125,12 +126,13 @@ Then add, for example: `{"file": "barsaat.jpg", "moods": ["dard"], "focus": [[50
 
 Images made with ChatGPT carry "made with AI" credentials. Meta may show a small "AI info" label on posts made with them; that is expected for AI illustrations. Don't use paintings that look like real photos of real people.
 
-## Your weekly 5–8 hours (what the bot can't do)
+## What runs by itself, and the one thing that doesn't
 
-- **Reply to comments** in the first hour after the 6 PM post (biggest growth lever).
-- **Record your voice** reciting 7 upcoming shers (phone voice memo, quiet room). Save as `voice/<id>.m4a` (e.g. `voice/ghalib-007.m4a`) and upload to the repo. The engine mixes your voice over the music automatically and extends the video if needed. Original voice is what keeps YouTube and Facebook treating the channel as original, not mass-produced.
-- **Add 7+ new entries** to `data/shayari.json` each week (same format). Only poets who died 60+ years ago and works published before 1929 — Ghalib, Mir, Momin, Zauq, Daagh, Zafar, Ameer Minai, Akbar Allahabadi, Nazeer, early Iqbal, Kabir, Rahim, Tulsidas, Surdas, Meera. Run `python engine/main.py check` (or let the Action do it).
-- Post 2–3 **Stories** a week from the `_post1.jpg` / `_post2.jpg` images in the artifact (polls: "Ghalib ya Mir?").
+**Automatic:** picking the shayari, design, painting crop, music, caption, hashtags, Reel + Story on Instagram and Facebook, the YouTube Short, a weekly read of your Instagram stats (it posts more of the moods people save and share; report on the GitHub run page → Summary), and, when all 103 have been posted, starting again with the oldest (90+ days old) in a fresh design.
+
+**Yours, about 15 minutes a day:** reply to comments in the first hour after 6 PM. Replies from a real person are what grow a page, so this stays human.
+
+**Optional, once:** make 5 more paintings with the prompts in *Your paintings* so every mood gets one. **Optional, any time:** add more shayari to `data/shayari.json`, or record a voice note (`voice/<id>.m4a`); posts work fine without voice.
 
 ## Commands (if you run it on a laptop)
 
@@ -149,7 +151,7 @@ python engine/main.py status
 - `(#10) / permission` errors → regenerate the token with all permissions from step 3.3.
 - `Error validating access token` → you changed your Facebook password; redo step 3.4–3.5 and update `META_PAGE_TOKEN`.
 - Instagram `ERROR` status → usually a temporary Meta issue; re-run the workflow with the same `id`.
-- Library running low → the log warns when fewer than 10 items are left.
+- When every shayari has been posted, the bot restarts with the oldest ones (posted 90+ days ago) in a new design. If all were posted more recently than that, the run stops and asks for more shayari.
 
 ## Rules this engine follows on purpose
 - **Copyright:** only out-of-copyright poets (in India, 60 years after the poet's death). No Faiz, Jaun Elia, Gulzar, Rahat Indori, Javed Akhtar, Bashir Badr, Ahmad Faraz etc. — their work is still protected.
