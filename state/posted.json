@@ -7,6 +7,22 @@
       "manual": true,
       "at": "2026-12-17",
       "note": "First Reel, posted by hand from the pack. The bot skips it."
+    },
+    {
+      "id": "kabir-001",
+      "poet": "kabir",
+      "mood": "naseehat",
+      "instagram": "18169648906495290",
+      "instagram_story": "18102951248668739",
+      "facebook": "1185636770719244",
+      "facebook_story": "1736701841455252",
+      "youtube": "handed to Make.com",
+      "at": "2026-12-18T13:41:59+00:00"
     }
-  ]
+  ],
+  "tuning": {
+    "at": "2026-12-18T13:39:16+00:00",
+    "posts_scored": 0,
+    "mood_weight": {}
+  }
 }
