@@ -179,6 +179,24 @@ def my_name() -> str:
     return _get(os.environ["IG_USER_ID"], fields="username")["username"]
 
 
+def permission() -> str:
+    """'yes', 'no', or 'unknown' if Meta won't say. Without it Instagram can answer with an empty list, not an error."""
+    try:
+        d = _get("debug_token", input_token=os.environ["META_PAGE_TOKEN"])["data"]
+        return "yes" if "instagram_manage_comments" in d["scopes"] else "no"
+    except Exception:
+        return "unknown"
+
+
+def shown_count(posted: list[dict], now: dt.datetime) -> int | None:
+    """Comments Instagram itself counts on the same posts (replies included)."""
+    try:
+        return sum(_get(p["instagram"], fields="comments_count").get("comments_count", 0) for p in posted[-POST_DAYS * 2:]
+                   if p.get("instagram") and p.get("at") and _age_days(p["at"], now) <= POST_DAYS)
+    except Exception:
+        return None
+
+
 def main():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     if not cfg.get("auto_reply", {}).get("instagram"):
@@ -188,8 +206,14 @@ def main():
     library = json.loads((ROOT / "data" / "shayari.json").read_text(encoding="utf-8"))["items"]
     available = {i["poet"] for i in library if i["id"] not in done}
     dry = "--dry-run" in sys.argv or os.getenv("DRY_RUN", "").lower() == "true"
+    allowed = permission()
+    now = dt.datetime.now(dt.timezone.utc)
+    if dry:
+        print(f"comment permission: {allowed} | comments on recent posts: {shown_count(posted, now)}")
     try:
-        todo, waiting = plan(posted, my_name(), dt.datetime.now(dt.timezone.utc), available=available)
+        if allowed == "no":
+            raise NoPermission("permission not on the token")
+        todo, waiting = plan(posted, my_name(), now, available=available)
     except NoPermission as e:
         return print(f"Can't read comments yet ({e}): the Meta token needs instagram_manage_comments. Nothing was sent.")
     counts: dict[str, int] = {}
