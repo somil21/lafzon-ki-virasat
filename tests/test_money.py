@@ -31,7 +31,8 @@ print(f"60 simulated days with GitHub 4-9 h late: missed {missed}, late {late}")
 assert missed == 0 and late == 0
 
 data = json.loads((R / "data/shayari.json").read_text()); cfg = json.loads((R / "config.json").read_text())
-off = {**cfg, "shop": {**cfg["shop"], "url": ""}}; on = {**cfg, "shop": {**cfg["shop"], "url": "https://topmate.io/test/1"}}
+off = {**cfg, "shop": {**cfg["shop"], "url": ""}}; on = {**cfg, "shop": {**cfg["shop"], "url": "https://topmate.io/test/1", "bio_link": True}}
+typed = {**on, "shop": {**on["shop"], "bio_link": False}}
 for it in data["items"]:
     a = captions.build(it, data["poets"][it["poet"]], off, 1)
     assert "📚" not in a["instagram"] + a["facebook"] + a["youtube_description"]
@@ -39,8 +40,14 @@ for it in data["items"]:
         b = captions.build(it, data["poets"][it["poet"]], on, n)
         assert len(b["instagram"]) <= 2200 and "Link bio mein" in b["instagram"] and "http" not in b["instagram"]
         assert "https://topmate.io/test/1?utm_source=facebook" in b["facebook"] and len(b["youtube_title"]) <= 100
+        t = captions.build(it, data["poets"][it["poet"]], typed, n)
+        assert "topmate.io/lafzonkivirasat" in t["instagram"] and "bio mein" not in t["instagram"].lower() and len(t["instagram"]) <= 2200
+        assert "bio" not in shop.video_cta(typed, n).lower()
 assert [shop.video_cta(on, n) for n in range(3)].count("Poori kitaab • Link bio mein") == 1
 assert shop.video_cta(off, 2) == cfg["cta_on_video"]
+import replies
+replies.use_shop(typed["shop"])
+assert len(set(replies.REPLIES["book"])) == 5 and all("topmate.io/lafzonkivirasat" in r and "bio" not in r.lower() for r in replies.REPLIES["book"])
 
 # growth: normal answer, then API refusing everything
 class R1:

@@ -94,6 +94,17 @@ def classify(text: str, post_poet: str | None = None) -> tuple[str, str | None]:
     return "hold", None
 
 
+# used while config.json says shop.bio_link is false
+BOOK_ADDRESS = ["Poori kitaab yahan hai: {short} 📚", "Ji, {short} par mil jaayegi 📚 103 sher, matlab ke saath.",
+                "Kitaab {short} par hai 📚", "{short} par dekhiye 📚 PDF ke saath 103 status cards bhi hain.",
+                "Yahan rakhi hai: {short} 📚 Shukriya poochhne ke liye."]
+
+
+def use_shop(shop: dict):
+    if not shop.get("bio_link") and shop.get("short"):
+        REPLIES["book"] = [t.format(short=shop["short"]) for t in BOOK_ADDRESS]
+
+
 def choose(kind: str, comment_id: str, used: set[str]) -> str:
     """A different wording for each person while there are unused ones on this post."""
     options = [r for r in REPLIES[kind] if r not in used] or REPLIES[kind]
@@ -215,6 +226,7 @@ def main():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     if not cfg.get("auto_reply", {}).get("instagram"):
         return print("auto replies are off in config.json")
+    use_shop(cfg.get("shop", {}))
     posted = json.loads((ROOT / "state" / "posted.json").read_text(encoding="utf-8"))["posted"]
     done = {p["id"] for p in posted}
     library = json.loads((ROOT / "data" / "shayari.json").read_text(encoding="utf-8"))["items"]
