@@ -171,3 +171,11 @@ python engine/main.py status
 | `engine/website.py` | Builds a free website in `site/`. On Cloudflare Pages: build command `python3 engine/website.py`, output folder `site`. Put its address in `site_url`. |
 
 Check everything without posting: `python3 tests/test_money.py`
+
+## Comment replies (added 22 Dec 2026)
+
+`engine/replies.py` runs about once an hour (workflow "Reply to comments"). On the page's own Instagram Reels it thanks people, points to the book and notes poet requests (that poet is then posted next). Questions, complaints, sad or personal messages and tags are left for you. One reply per person per post. The wording is in `REPLIES`.
+
+It needs one more permission on the Meta token: `instagram_manage_comments`. Make the token as in step 3 with that box ticked too, and replace the `META_PAGE_TOKEN` secret. Until then it does nothing.
+
+Switch off: `auto_reply` → `"instagram": false` in `config.json`. Test: `python3 tests/test_replies.py`

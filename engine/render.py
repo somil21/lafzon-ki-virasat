@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from music import make_music
-from templates import ROOT, build_html, timeline
+from templates import SHER_LEAD, ROOT, build_html, timeline
 
 FPS = 30
 PAUSE_JS = "() => { window.__A = document.getAnimations(); window.__A.forEach(a => a.pause()); return window.__A.length; }"
@@ -50,8 +50,8 @@ def render_item(item: dict, poets: dict, cfg: dict, outdir: Path, make_post: boo
     extra = 0.0
     if voice:
         vdur = _duration(voice)
-        base = timeline(item)
-        need = 1.0 + vdur + 1.2
+        base = timeline(item, 0.0, SHER_LEAD)
+        need = base["l1"] + vdur + 1.2
         if need > base["end"]:
             extra = need - base["end"]
     html, tl = build_html(item, poet, cfg, "reel", extra)
@@ -63,7 +63,7 @@ def render_item(item: dict, poets: dict, cfg: dict, outdir: Path, make_post: boo
     cover = outdir / f"{item['id']}_cover.jpg"
     if voice:
         audio_args = ["-i", str(music), "-i", str(voice), "-filter_complex",
-                      "[1:a]volume=0.22[m];[2:a]adelay=1000|1000,volume=1.0[v];[m][v]amix=inputs=2:duration=first:normalize=0[a]",
+                      f"[1:a]volume=0.22[m];[2:a]adelay={int(tl['l1'] * 1000)}|{int(tl['l1'] * 1000)},volume=1.0[v];[m][v]amix=inputs=2:duration=first:normalize=0[a]",
                       "-map", "0:v", "-map", "[a]"]
     else:
         audio_args = ["-i", str(music), "-map", "0:v", "-map", "1:a"]

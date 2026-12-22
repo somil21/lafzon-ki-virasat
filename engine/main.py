@@ -23,6 +23,7 @@ import captions                      # noqa: E402
 import growth                        # noqa: E402
 import insights                      # noqa: E402
 import publishers                    # noqa: E402
+import replies                       # noqa: E402
 import shop                          # noqa: E402
 from render import render_item       # noqa: E402
 from templates import MOOD_THEME, ROOT  # noqa: E402
@@ -58,7 +59,7 @@ def recyclable(data, state, cfg):
     return [{**it, "seed": f"{it['id']}#c{count[it['id']]}", "cycle": count[it["id"]]} for it in old]
 
 
-def pick_next(data, state, count=1, cfg=None):
+def pick_next(data, state, count=1, cfg=None, wanted=()):
     """Next items: library order, never the same poet or mood two days running, and
     (once Instagram stats are in) leaning towards the moods people save and share most."""
     cfg = cfg or {}
@@ -70,7 +71,8 @@ def pick_next(data, state, count=1, cfg=None):
     while queue and len(chosen) < count:
         cands = ([it for it in queue if it["poet"] != last_poet and it["mood"] != last_mood][:8]
                  or [it for it in queue if it["poet"] != last_poet][:8] or queue[:1])
-        pick = max(cands, key=lambda it: (weights.get(it["mood"], 1.0), -queue.index(it)))
+        asked = [it for it in queue if it["poet"] in wanted and it["poet"] != last_poet]
+        pick = asked[0] if asked else max(cands, key=lambda it: (weights.get(it["mood"], 1.0), -queue.index(it)))
         chosen.append(pick)
         queue.remove(pick)
         last_poet, last_mood = pick["poet"], pick["mood"]
@@ -130,7 +132,13 @@ def cmd_run(args):
     else:
         if not args.dry_run and insights.maybe_tune(state, cfg):
             save_state(state)
-        items = pick_next(data, state, cfg.get("posts_per_run", 1), cfg)
+        wanted = []
+        if cfg.get("auto_reply", {}).get("instagram") and not args.dry_run:
+            try:
+                wanted = replies.requested_poets(state["posted"], replies.my_name(), dt.datetime.now(dt.timezone.utc))
+            except Exception as e:                     # a request is a bonus, never a reason not to post
+                print(f"poet requests skipped ({type(e).__name__})")
+        items = pick_next(data, state, cfg.get("posts_per_run", 1), cfg, wanted)
     if not items:
         sys.exit("Nothing to post: every shayari was posted in the last "
                  f"{cfg.get('recycle_after_days', 90)} days — add more to data/shayari.json")

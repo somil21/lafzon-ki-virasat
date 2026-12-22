@@ -10,6 +10,8 @@ import json
 import random
 from pathlib import Path
 
+import hooks
+
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "assets" / "fonts"
 ART_DIR = ROOT / "assets" / "art"
@@ -153,6 +155,10 @@ def _words(line: str, start: float, step: float) -> tuple[str, float]:
         spans.append(f'<span class="w" style="animation-delay:{t:.2f}s">{html.escape(w)}</span>')
         t += step
     return " ".join(spans), t
+
+
+HOOK_LEAD = 1.5                         # seconds the opening line has the screen to itself
+SHER_LEAD = HOOK_LEAD - 0.6             # the first word starts just as the opening line clears
 
 
 def timeline(item: dict, extra_hold: float = 0.0, lead: float = 0.0) -> dict:
@@ -309,7 +315,11 @@ section{position:absolute;left:var(--padX);right:var(--padX);top:var(--top);bott
 .mh small{display:block;font:italic 500 32px 'Corm',serif;color:var(--soft);letter-spacing:.1em}
 .mt{margin-top:34px;font:400 47px/1.48 'Mukta',sans-serif;color:var(--ink);max-width:100%;text-wrap:balance}
 .msig{margin-top:34px;font:italic 500 33px 'Corm',serif;color:var(--soft)}
-.cta{margin-top:56px;padding:14px 34px 12px;border-radius:999px;border:1.5px solid var(--accent);font:500 30px 'Mukta',sans-serif;color:var(--ink);opacity:0;animation:fadeUp 1s both}
+.hook{animation:hookOut .45s both}
+.hook p{font:700 78px/1.28 'Mukta',sans-serif;color:var(--ink);text-wrap:balance;max-width:880px}
+.tasveer .hook p{text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 38px rgba(0,0,0,.85),0 0 90px rgba(0,0,0,.7)}
+@keyframes hookOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-26px)}}
+.cta{margin-top:56px;padding:16px 38px 13px;border-radius:999px;border:2px solid var(--accent);font:500 38px 'Mukta',sans-serif;color:var(--ink);opacity:0;animation:fadeUp 1s both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes fadeOut{from{opacity:1}to{opacity:0}}
@@ -343,8 +353,10 @@ def build_html(item: dict, poet: dict, cfg: dict, fmt: str = "reel", extra_hold:
     if item.get("form") == "doha" and theme in ("kagaz", "noor"):
         font, weight = var.choice([("Kalam", 700), ("Yatra", 400), (font, weight)])
     orn = var.choice(ORNAMENTS)
-    lead = 1.3 if art else 0.0            # let the painting be seen clearly before the words come in
-    tl = timeline(item, extra_hold, lead)
+    tl = timeline(item, extra_hold, SHER_LEAD)
+    show_hook = fmt == "reel"
+    cta = cfg.get("cta_on_video", "auto")
+    cta = hooks.closing(item) if cta == "auto" else cta
 
     if fmt == "reel":
         W, H = 1080, 1920
@@ -383,15 +395,17 @@ def build_html(item: dict, poet: dict, cfg: dict, fmt: str = "reel", extra_hold:
 {THEME_CSS}
 .sher{{animation-delay:{tl['sher_out']}s}}
 .matlab{{animation-delay:{tl['matlab']}s}}
-.orn.a path{{animation-delay:.5s}} .orn.b path{{animation-delay:{tl['l2'] + 0.6:.2f}s}}
+.orn.a path{{animation-delay:{HOOK_LEAD + .4:.2f}s}} .orn.b path{{animation-delay:{tl['l2'] + 0.6:.2f}s}}
 .roman{{animation-delay:{tl['roman']}s}} .sig{{animation-delay:{tl['sig']}s}} .gloss{{animation-delay:{tl['gloss']}s}}
 .cta{{animation-delay:{tl['cta']}s}}
+.hook{{animation-delay:{HOOK_LEAD:.2f}s}}
 {hide_brand}
 </style><script>{FIT_JS}</script></head><body>
 <div class="stage {theme}">
   <div class="bg {theme}">{bg}</div>
   {overlay}
   <div class="brand">{html.escape(cfg['page_name'])}</div>
+  {f'<section class="hook"><p>{html.escape(hooks.opening(item))}</p></section>' if show_hook else ''}
   <section class="sher">
     <svg class="orn a" viewBox="0 0 420 40"><path pathLength="1" d="{orn}"/></svg>
     <div class="misra m1">{w1}</div>
@@ -405,7 +419,7 @@ def build_html(item: dict, poet: dict, cfg: dict, fmt: str = "reel", extra_hold:
     <div class="mh">मतलब<small>the meaning</small></div>
     <p class="mt">{html.escape(item['meaning'])}</p>
     <div class="msig">— {html.escape(poet['en'])}</div>
-    <div class="cta">{html.escape(cfg.get('cta_on_video', 'Save karo • Kisi apne ko bhejo'))}</div>
+    <div class="cta">{html.escape(cta)}</div>
   </section>
   <div class="handle">{html.escape(cfg['handle'])}</div>
 </div></body></html>"""

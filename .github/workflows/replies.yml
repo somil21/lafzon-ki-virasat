@@ -1,0 +1,37 @@
+name: Reply to comments
+
+on:
+  schedule:
+    - cron: "41 1-18 * * *"        # about once an hour, 7:11 AM to 12:11 AM IST (GitHub can be late)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Count only, do not reply"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: replies
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -q "requests>=2.31"
+      - name: Reply
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python engine/replies.py

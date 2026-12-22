@@ -30,8 +30,8 @@ def line(cfg: dict, platform: str, n: int) -> str:
 
 
 def video_cta(cfg: dict, n: int) -> str:
-    """Every third Reel ends on the book instead of 'save karo'."""
-    normal = cfg.get("cta_on_video", "Save karo • Kisi apne ko bhejo")
+    """Every third Reel ends on the book instead of 'bhejo'."""
+    normal = cfg.get("cta_on_video", "auto")
     if active(cfg) and n % 3 == 2:
         return cfg["shop"].get("cta_on_video", "Poori kitaab • Link bio mein")
     return normal
