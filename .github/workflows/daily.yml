@@ -2,10 +2,10 @@ name: Daily shayari post
 
 on:
   schedule:
-    # Starts 11:37 UTC = 5:07 PM IST. The run renders and uploads first, then waits and
-    # goes live at post_time_ist in config.json (6:00 PM IST). The early start absorbs
-    # GitHub's occasional late starts.
-    - cron: "37 11 * * *"
+    # GitHub starts these hours late, so it fires every hour from 6:47 AM to 7:47 PM IST.
+    # engine/gate.py lets one run a day through; the rest stop within seconds.
+    # The post still goes live at post_time_ist in config.json (6:00 PM IST).
+    - cron: "17 1-14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -27,27 +27,38 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}     # newest state, even if this run waited in the queue
+
+      - name: Is it time to post?
+        id: gate
+        run: python3 engine/gate.py
 
       - uses: actions/setup-python@v7
+        if: steps.gate.outputs.go == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install ffmpeg
+        if: steps.gate.outputs.go == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Install Python packages and Chromium
+        if: steps.gate.outputs.go == 'true'
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
       - name: Check library
+        if: steps.gate.outputs.go == 'true'
         run: python engine/main.py check
 
       - name: Render and publish
+        if: steps.gate.outputs.go == 'true'
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -69,7 +80,7 @@ jobs:
           fi
 
       - name: Keep the video for YouTube / manual use (30 days)
-        if: always()
+        if: always() && steps.gate.outputs.go == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: shayari-${{ github.run_number }}
@@ -81,9 +92,16 @@ jobs:
           if-no-files-found: ignore
 
       - name: Save what was posted
-        if: always() && inputs.dry_run != true
+        if: always() && steps.gate.outputs.go == 'true' && inputs.dry_run != true
         run: |
           git config user.name "shayari-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/posted.json
-          git diff --cached --quiet || (git commit -m "posted $(date -u +%F)" && git push)
+          git add state/
+          git diff --cached --quiet && exit 0
+          git commit -m "posted $(date -u +%F)"
+          # must be saved, or the next hourly run would post again
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

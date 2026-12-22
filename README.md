@@ -158,3 +158,16 @@ python engine/main.py status
 - **Music:** generated from scratch; never add film songs.
 - **Originality:** every post adds an original meaning, glossary and design; add your voice for full originality.
 - **Instagram:** max 5 hashtags (platform limit).
+
+---
+
+## Earning (added 22 Dec 2026)
+
+| Piece | What it does |
+| --- | --- |
+| `engine/gate.py` | GitHub starts jobs hours late, so the workflow fires hourly and this lets exactly one post a day through, live at 6 PM. |
+| `shop` in `config.json` | Paste the book's Topmate link in `url`. From the next post, captions sell the book, and every third Reel ends on it. Empty = no selling. |
+| `engine/growth.py` | Saves followers and Reel numbers to `state/growth.json` once a day. |
+| `engine/website.py` | Builds a free website in `site/`. On Cloudflare Pages: build command `python3 engine/website.py`, output folder `site`. Put its address in `site_url`. |
+
+Check everything without posting: `python3 tests/test_money.py`

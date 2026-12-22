@@ -17,6 +17,13 @@
     "instagram": true,
     "facebook": true
   },
+  "shop": {
+    "url": "",
+    "price": "₹99",
+    "count": 103,
+    "cta_on_video": "Poori kitaab • Link bio mein"
+  },
+  "site_url": "",
   "audio_name": "{raga} tanpura · {page_name}",
   "label_ai_art": true,
   "smart_queue": true,
@@ -25,6 +32,8 @@
   "youtube_privacy": "public",
   "youtube_category_id": "22",
   "_notes": {
+    "shop": "Paste the book's Topmate link in shop.url. From the next post on, captions sell the book by themselves. Empty = no selling.",
+    "site_url": "Address of the free website once it is on Cloudflare Pages, e.g. https://lafzon.pages.dev",
     "post_time_ist": "Posts go live at this time (24-hour, India time). The workflow starts ~1 hour earlier to render and upload.",
     "youtube_mode": "\"make\" = free automatic upload through Make.com (see README). \"api\" = direct upload, only after Google approves your API audit.",
     "stories": "Each day the Reel also goes up as a Story on Instagram and Facebook at the same time. YouTube has no Stories.",

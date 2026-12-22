@@ -1,0 +1,62 @@
+"""python3 tests/test_money.py  (no network, nothing is posted)"""
+import datetime as dt, json, sys, os, tempfile, shutil
+from pathlib import Path
+R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R / "engine"))
+import gate, shop, captions, growth, website, main
+
+I = gate.IST; at = lambda d, h, m=0: dt.datetime(2026, 12, d, h, m, tzinfo=I)
+post = lambda t: {"id": "x", "at": t.astimezone(dt.timezone.utc).isoformat(timespec="seconds")}
+assert gate.decide(at(22, 9), [])[0] is False                      # morning: too early
+assert gate.decide(at(22, 14, 59), [])[0] is False
+assert gate.decide(at(22, 15), [])[0] is True                      # 3 h window opens
+assert gate.decide(at(22, 21), [])[0] is True                      # late start still posts
+assert gate.decide(at(22, 21), [post(at(22, 18))])[0] is False     # never twice
+assert gate.decide(at(23, 1, 30), [post(at(22, 18))])[0] is False  # after midnight = same evening
+assert gate.decide(at(23, 1, 30), [])[0] is True                   # missed evening is rescued
+assert gate.decide(at(22, 16), [post(at(22, 1, 58))])[0] is True   # last night's 1:58 AM post doesn't block today
+# a full day of hourly triggers, each 4-9 h late -> exactly one post, every day for 60 days
+import random
+random.seed(4); missed = late = 0
+for day in range(60):
+    base = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(days=day); posted = []; free = base
+    for t in sorted(base + dt.timedelta(hours=h, minutes=17) + dt.timedelta(hours=random.uniform(4, 9)) for h in range(1, 15)):
+        t = max(t, free)
+        if gate.posting_day(t) != gate.posting_day(base + dt.timedelta(hours=12)): continue
+        if gate.decide(t, posted)[0]:
+            target = dt.datetime.combine(gate.posting_day(t), dt.time(18), I); live = max(t + dt.timedelta(minutes=4), target)
+            posted.append(post(live)); free = live
+            late += live > target + dt.timedelta(minutes=5)
+    assert len(posted) <= 1; missed += not posted
+print(f"60 simulated days with GitHub 4-9 h late: missed {missed}, late {late}")
+assert missed == 0 and late == 0
+
+data = json.loads((R / "data/shayari.json").read_text()); cfg = json.loads((R / "config.json").read_text())
+off = {**cfg, "shop": {**cfg["shop"], "url": ""}}; on = {**cfg, "shop": {**cfg["shop"], "url": "https://topmate.io/test/1"}}
+for it in data["items"]:
+    a = captions.build(it, data["poets"][it["poet"]], off, 1)
+    assert "📚" not in a["instagram"] + a["facebook"] + a["youtube_description"]
+    for n in range(3):
+        b = captions.build(it, data["poets"][it["poet"]], on, n)
+        assert len(b["instagram"]) <= 2200 and "Link bio mein" in b["instagram"] and "http" not in b["instagram"]
+        assert "https://topmate.io/test/1?utm_source=facebook" in b["facebook"] and len(b["youtube_title"]) <= 100
+assert [shop.video_cta(on, n) for n in range(3)].count("Poori kitaab • Link bio mein") == 1
+assert shop.video_cta(off, 2) == cfg["cta_on_video"]
+
+# growth: normal answer, then API refusing everything
+class R1:
+    status_code = 200
+    def json(self): return {"followers_count": 41}
+os.environ.update(META_PAGE_TOKEN="t", IG_USER_ID="1", FB_PAGE_ID="2")
+tmp = Path(tempfile.mkdtemp()); growth.FILE = tmp / "g.json"
+growth.requests.get = lambda *a, **k: R1(); growth.fetch_stats = lambda *a: {"reach": 100, "saved": 3, "shares": 2}
+row = growth.record([{"instagram": "9"}, {"instagram": "8"}], log=lambda *_: 0)
+assert row["ig_followers"] == 41 and row["last_reels"] == {"count": 2, "reach": 200, "saved": 6, "shares": 4}
+R1.status_code = 400; growth.fetch_stats = lambda *a: None
+assert "ig_followers" not in growth.record([{"instagram": "9"}], log=lambda *_: 0) and len(json.loads(growth.FILE.read_text())) == 1
+
+n = website.build(R, tmp / "site"); assert n >= 5
+import re
+for f in (tmp / "site").rglob("*.html"):
+    for h in re.findall(r"href='(/[^']*)'", f.read_text()):
+        t = tmp / "site" / h.strip("/"); assert t.is_file() or (t / "index.html").is_file(), (f, h)
+shutil.rmtree(tmp); print("all checks passed")

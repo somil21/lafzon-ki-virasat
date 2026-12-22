@@ -20,8 +20,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import captions                      # noqa: E402
+import growth                        # noqa: E402
 import insights                      # noqa: E402
 import publishers                    # noqa: E402
+import shop                          # noqa: E402
 from render import render_item       # noqa: E402
 from templates import MOOD_THEME, ROOT  # noqa: E402
 
@@ -138,8 +140,9 @@ def cmd_run(args):
     for item in items:
         poet = data["poets"][item["poet"]]
         outdir = ROOT / "out" / item["id"]
-        media = render_item(item, data["poets"], cfg, outdir)
-        cap = captions.build(item, poet, cfg)
+        n = len(state["posted"])
+        media = render_item(item, data["poets"], {**cfg, "cta_on_video": shop.video_cta(cfg, n)}, outdir)
+        cap = captions.build(item, poet, cfg, n)
         write_meta(outdir, cap)
         print(f"\n--- {item['id']} ({poet['en']}, {item['mood']}) ---\n{cap['instagram']}\n")
         if args.dry_run:
@@ -214,6 +217,11 @@ def cmd_run(args):
             save_state(state)
             insights.summary(f"## Posted today\n\n**{item['id']}** ({poet['en']}, {item['mood']}): "
                              + ", ".join(k for k in result if k not in ("id", "poet", "mood", "at", "cycle")))
+    if not args.dry_run:
+        try:
+            growth.record(state["posted"])
+        except Exception as e:                         # numbers are nice to have, never a reason to fail
+            print(f"growth numbers skipped: {e}")
     left = len(pending(data, state))
     if left:
         print(f"\n{left} shayari not posted yet.")

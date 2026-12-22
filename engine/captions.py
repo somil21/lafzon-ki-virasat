@@ -6,6 +6,8 @@ import datetime as dt
 import hashlib
 import random
 
+import shop
+
 HOOKS = {
     "ishq": ["{age} saal purana sher — aur mohabbat aaj bhi yahi kehti hai", "Ishq ko isse behtar kisi ne nahi samjhaya",
              "Jinhe kabhi mohabbat hui hai, woh is sher pe ruk jaayenge"],
@@ -68,7 +70,7 @@ def hashtags(item: dict, poet: dict, cfg: dict) -> list[str]:
     return out[:5]                       # Instagram allows max 5 hashtags per post
 
 
-def build(item: dict, poet: dict, cfg: dict) -> dict:
+def build(item: dict, poet: dict, cfg: dict, n: int = 0) -> dict:
     rnd = random.Random(int(hashlib.md5(item.get("seed", item["id"]).encode()).hexdigest()[:8], 16))
     hook = rnd.choice(HOOKS.get(item["mood"], HOOKS["zindagi"])).format(age=_age(poet))
     gloss = " · ".join(f"{g[1]} = {g[2]}" for g in item.get("glossary", []))
@@ -83,16 +85,18 @@ def build(item: dict, poet: dict, cfg: dict) -> dict:
         + f"{QUESTIONS.get(item['mood'], QUESTIONS['zindagi'])}\n"
         f"Save kar lijiye, aur us ek insaan ko bhejiye jise ye {kind.lower()} samajh aayega.\n\n"
     )
-    instagram = body + " ".join("#" + t for t in tags)
+    tag_line = " ".join("#" + t for t in tags)
+    instagram = body + shop.line(cfg, "instagram", n) + tag_line
+    facebook = body + shop.line(cfg, "facebook", n) + tag_line
     title = f"{item['roman'][0]} | {poet['en']} {kind} with Meaning #Shorts"
     if len(title) > 100:
         title = f"{item['roman'][0][:100 - len(poet['en']) - 14].rstrip()}… | {poet['en']} #Shorts"
-    yt_desc = (body + f"Poet: {poet['en']} ({poet['years']}). Classic poetry, explained in simple Hinglish.\n"
+    yt_desc = (body + shop.line(cfg, "youtube", n) + f"Poet: {poet['en']} ({poet['years']}). Classic poetry, explained in simple Hinglish.\n"
                f"Background music: original tanpura & strings composed for {cfg['page_name']}.\n\n"
                + " ".join("#" + t for t in ["shorts", *tags[:4]]))
     return {
         "instagram": instagram,
-        "facebook": instagram,
+        "facebook": facebook,
         "youtube_title": title,
         "youtube_description": yt_desc,
         "youtube_tags": [poet["en"], "shayari", "urdu poetry", "hindi shayari", item["mood"], "shayari with meaning", cfg["page_name"]],
