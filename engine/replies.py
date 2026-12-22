@@ -188,6 +188,20 @@ def permission() -> str:
         return "unknown"
 
 
+def key_check() -> str:
+    """Dry runs only: is the saved key the Page's own key, with everything daily posting needs? Prints no ids and no key."""
+    need = {"pages_manage_posts", "pages_read_engagement", "instagram_basic", "instagram_content_publish"}
+    try:
+        d = _get("debug_token", input_token=os.environ["META_PAGE_TOKEN"])["data"]
+        page = os.getenv("FB_PAGE_ID", "").strip()
+        kind = str(d.get("type", "unknown")).lower()
+        right = "yes" if page and str(d.get("profile_id")) == page else "no"
+        return (f"key type: {kind} | right page: {right} | posting permissions: "
+                f"{'yes' if need <= set(d['scopes']) else 'no'} | expires: {'no' if d.get('expires_at') == 0 else 'yes'}")
+    except Exception:
+        return "key type: could not check"
+
+
 def shown_count(posted: list[dict], now: dt.datetime) -> int | None:
     """Comments Instagram itself counts on the same posts (replies included)."""
     try:
@@ -209,6 +223,7 @@ def main():
     allowed = permission()
     now = dt.datetime.now(dt.timezone.utc)
     if dry:
+        print(key_check())
         print(f"comment permission: {allowed} | comments on recent posts: {shown_count(posted, now)}")
     try:
         if allowed == "no":
