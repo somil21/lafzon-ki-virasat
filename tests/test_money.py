@@ -7,8 +7,17 @@ import gate, shop, captions, growth, website, main
 I = gate.IST; at = lambda d, h, m=0: dt.datetime(2026, 12, d, h, m, tzinfo=I)
 post = lambda t: {"id": "x", "at": t.astimezone(dt.timezone.utc).isoformat(timespec="seconds")}
 assert gate.decide(at(22, 9), [])[0] is False                      # morning: too early
-assert gate.decide(at(22, 14, 59), [])[0] is False
-assert gate.decide(at(22, 15), [])[0] is True                      # 3 h window opens
+assert gate.decide(at(22, 12, 29), [])[0] is False
+assert gate.decide(at(22, 12, 30), [])[0] is True                  # 5.5 h window for GitHub's own late starts
+assert gate.decide(at(23, 12, 49), [post(at(22, 18))])[0] is True  # 23 Dec: the only start of the day came at 12:49 PM
+assert gate.decide(at(22, 15, 59), [], early=gate.CLOCK_EARLY_HOURS)[0] is False
+assert gate.decide(at(22, 16), [], early=gate.CLOCK_EARLY_HOURS)[0] is True
+for first in range(60):                                            # hourly clock, any minute: one post, on time
+    done = []
+    for k in range(48):
+        t = at(22, 5) + dt.timedelta(minutes=first + 62 * k)
+        if gate.decide(t, done, early=gate.CLOCK_EARLY_HOURS)[0]: done.append(post(max(t + dt.timedelta(minutes=4), dt.datetime.combine(gate.posting_day(t), dt.time(18), I))))
+    assert [dt.datetime.fromisoformat(p["at"]).astimezone(I).strftime("%d %H:%M") for p in done] == ["22 18:00", "23 18:00"], (first, done)
 assert gate.decide(at(22, 21), [])[0] is True                      # late start still posts
 assert gate.decide(at(22, 21), [post(at(22, 18))])[0] is False     # never twice
 assert gate.decide(at(23, 1, 30), [post(at(22, 18))])[0] is False  # after midnight = same evening

@@ -92,7 +92,7 @@ def wait_for_post_time(cfg: dict):
     now = dt.datetime.now(IST)
     h, m = (int(x) for x in hhmm.split(":"))
     secs = (now.replace(hour=h, minute=m, second=0, microsecond=0) - now).total_seconds()
-    if 0 < secs <= 3 * 3600:
+    if 0 < secs <= 6 * 3600:
         print(f"Ready. Waiting {secs / 60:.0f} min to post at {hhmm} IST…", flush=True)
         time.sleep(secs)
 
