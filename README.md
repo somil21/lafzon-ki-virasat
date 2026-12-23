@@ -166,6 +166,7 @@ python engine/main.py status
 | Piece | What it does |
 | --- | --- |
 | `engine/gate.py` | GitHub starts jobs hours late, so the workflow fires hourly and this lets exactly one post a day through, live at 6 PM. |
+| `clock.yml` | Starts the daily post and the replies every hour. It needs the environment `every-hour` with a 60-minute wait timer. If it ever stops: Actions → Hourly clock → Run workflow. |
 | `shop` in `config.json` | Paste the book's Topmate link in `url`. From the next post, captions sell the book, and every third Reel ends on it. Empty = no selling. |
 | `engine/growth.py` | Saves followers and Reel numbers to `state/growth.json` once a day. |
 | `engine/website.py` | Builds a free website in `site/`. On Cloudflare Pages: build command `python3 engine/website.py`, output folder `site`. Put its address in `site_url`. |

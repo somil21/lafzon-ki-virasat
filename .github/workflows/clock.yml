@@ -1,0 +1,44 @@
+name: Hourly clock
+
+# GitHub starts scheduled workflows hours late and skips most of them (seen 18-23 Dec 2026).
+# This one keeps its own time: the environment "every-hour" has a 60-minute wait timer
+# (Settings > Environments), so each run waits an hour without using a machine, starts the
+# other workflows, and then starts the next clock run.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "5 */2 * * *"          # only restarts the clock if it ever stops
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: clock                     # one clock at a time; a spare start just waits its turn
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    environment: every-hour
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Stop if the hour was not waited
+        run: |
+          created=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          waited=$(( ($(date +%s) - $(date -d "$created" +%s)) / 60 ))
+          echo "waited $waited minutes"
+          [ "$waited" -ge 40 ] || { echo "The wait timer on 'every-hour' is missing, so the clock stops here."; exit 1; }
+      - name: Start tonight's post if it is time
+        continue-on-error: true
+        run: gh workflow run daily.yml --ref main -f from_clock=true
+      - name: Start comment replies (7 AM to midnight IST)
+        continue-on-error: true
+        run: |
+          h=$(TZ=Asia/Kolkata date +%-H)
+          [ "$h" -lt 7 ] || gh workflow run replies.yml --ref main -f dry_run=false
+      - name: Start the next hour
+        run: gh workflow run clock.yml --ref main
