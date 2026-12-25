@@ -73,11 +73,22 @@
       "facebook_story": "1914953063050286",
       "youtube": "handed to Make.com",
       "at": "2026-12-24T12:30:31+00:00"
+    },
+    {
+      "id": "ghalib-004",
+      "poet": "ghalib",
+      "mood": "ruhaniyat",
+      "instagram": "17998490874066140",
+      "instagram_story": "18122318144046930",
+      "facebook": "3093667990967176",
+      "facebook_story": "41104459132500631",
+      "youtube": "handed to Make.com",
+      "at": "2026-12-25T12:30:33+00:00"
     }
   ],
   "tuning": {
-    "at": "2026-12-18T13:39:16+00:00",
-    "posts_scored": 0,
+    "at": "2026-12-25T07:44:41+00:00",
+    "posts_scored": 5,
     "mood_weight": {}
   }
 }
