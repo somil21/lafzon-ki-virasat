@@ -160,7 +160,7 @@ def cmd_run(args):
         video = Path(media["video"])
         yt_mode = cfg.get("youtube_mode", "make")
         stories = cfg.get("stories", {})
-        ai_label = bool(cfg.get("label_ai_art", True)) and media.get("theme") == "tasveer"
+        ai_label = bool(cfg.get("label_ai_art", True)) and media.get("theme") in ("tasveer", "khat")
         audio = audio_name(item, cfg)
 
         # the day's jobs, in the order they go live

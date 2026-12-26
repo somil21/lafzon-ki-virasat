@@ -59,7 +59,7 @@ def _age(poet: dict) -> str:
 
 def hashtags(item: dict, poet: dict, cfg: dict) -> list[str]:
     if item.get("form") == "doha":
-        tags = ["dohe", poet["tag"], "hindisahitya", MOOD_TAG.get(item["mood"], "zindagi"), cfg["brand_hashtag"]]
+        tags = ["dohe", poet["tag"], "hindipoetry", MOOD_TAG.get(item["mood"], "zindagi"), cfg["brand_hashtag"]]
     else:
         tags = ["shayari", poet["tag"], "urdupoetry", MOOD_TAG.get(item["mood"], "zindagi"), cfg["brand_hashtag"]]
     seen, out = set(), []
@@ -70,25 +70,53 @@ def hashtags(item: dict, poet: dict, cfg: dict) -> list[str]:
     return out[:5]                       # Instagram allows max 5 hashtags per post
 
 
+HINDI_POETS = {"kabir", "rahim", "tulsi"}
+# the name people actually say
+CALLED = {"ghalib": "Ghalib", "mir": "Mir", "dagh": "Daagh", "momin": "Momin", "zauq": "Zauq", "zafar": "Zafar",
+          "amir": "Ameer Minai", "akbar": "Akbar Allahabadi", "nazeer": "Nazeer", "iqbal": "Iqbal", "kabir": "Kabir",
+          "rahim": "Rahim", "dard": "Mir Dard", "tulsi": "Tulsidas"}
+
+# comment prompts made for the "English vs Urdu" format: people love to pick a side
+VERSUS = [
+    "English ya {lang} — kaunsa version dil ko laga? Bas 1 ya 2 likhiye 👇",
+    "Aap kaunsa bolte: English wala ya {lang} wala? Comment mein batao 👇",
+    "Ek lafz mein batao, ye {kind} padh ke kya mehsoos hua? 👇",
+]
+
+
 def build(item: dict, poet: dict, cfg: dict, n: int = 0) -> dict:
     rnd = random.Random(int(hashlib.md5(item.get("seed", item["id"]).encode()).hexdigest()[:8], 16))
-    hook = rnd.choice(HOOKS.get(item["mood"], HOOKS["zindagi"])).format(age=_age(poet))
     gloss = " · ".join(f"{g[1]} = {g[2]}" for g in item.get("glossary", []))
     kind = "Doha" if item.get("form") == "doha" else "Sher"
+    lang = "Hindi" if item["poet"] in HINDI_POETS else "Urdu"
     tags = hashtags(item, poet, cfg)
+    if item.get("en"):                                   # the "In English we say… But in Urdu…" format
+        name = CALLED[item["poet"]] if item["poet"] in CALLED else poet["en"]
+        heart = " 🤍" if item["mood"] in ("ishq", "husn", "yaad", "intezaar") else ""
+        opener = f"In English we say: “{item['en']}”{heart}\nBut in {lang}, {name} said it like this 👇"
+        ask = rnd.choice(VERSUS + [QUESTIONS.get(item["mood"], QUESTIONS["zindagi"])]).format(lang=lang, kind=kind.lower())
+    else:
+        opener = rnd.choice(HOOKS.get(item["mood"], HOOKS["zindagi"])).format(age=_age(poet))
+        ask = QUESTIONS.get(item["mood"], QUESTIONS["zindagi"])
     body = (
-        f"{hook}\n\n"
+        f"{opener}\n\n"
         f"{item['roman'][0]}\n{item['roman'][1]}\n\n"
         f"— {poet['en']} ({poet['years']})\n\n"
         f"📖 Matlab: {item['meaning']}\n\n"
         + (f"🔤 Lafz: {gloss}\n\n" if gloss else "")
-        + f"{QUESTIONS.get(item['mood'], QUESTIONS['zindagi'])}\n"
-        f"Save kar lijiye, aur us ek insaan ko bhejiye jise ye {kind.lower()} samajh aayega.\n\n"
+        + f"{ask}\n"
+        f"Save kar lijiye, aur us ek insaan ko bhejiye jiske liye ye {kind.lower()} likha gaya ho. 💌\n\n"
     )
     tag_line = " ".join("#" + t for t in tags)
     instagram = body + shop.line(cfg, "instagram", n) + tag_line
     facebook = body + shop.line(cfg, "facebook", n) + tag_line
-    title = f"{item['roman'][0]} | {poet['en']} {kind} with Meaning #Shorts"
+    if item.get("en"):
+        word = "Dohe" if kind == "Doha" else "Shayari"
+        title = f"{item['en']} But in {lang}… | {poet['en']} {word} #Shorts"
+        if len(title) > 100:
+            title = f"{item['en'][:100 - len(poet['en']) - 30].rstrip()}… But in {lang}… | {poet['en']} #Shorts"
+    else:
+        title = f"{item['roman'][0]} | {poet['en']} {kind} with Meaning #Shorts"
     if len(title) > 100:
         title = f"{item['roman'][0][:100 - len(poet['en']) - 14].rstrip()}… | {poet['en']} #Shorts"
     yt_desc = (body + shop.line(cfg, "youtube", n) + f"Poet: {poet['en']} ({poet['years']}). Classic poetry, explained in simple Hinglish.\n"
@@ -99,6 +127,7 @@ def build(item: dict, poet: dict, cfg: dict, n: int = 0) -> dict:
         "facebook": facebook,
         "youtube_title": title,
         "youtube_description": yt_desc,
-        "youtube_tags": [poet["en"], "shayari", "urdu poetry", "hindi shayari", item["mood"], "shayari with meaning", cfg["page_name"]],
+        "youtube_tags": [poet["en"], "shayari", "urdu poetry", "hindi shayari", item["mood"], "shayari with meaning",
+                         "in english we say", cfg["page_name"]],
         "hashtags": tags,
     }

@@ -342,6 +342,9 @@ window.__fit = () => {
 
 
 def build_html(item: dict, poet: dict, cfg: dict, fmt: str = "reel", extra_hold: float = 0.0) -> tuple[str, dict]:
+    if cfg.get("style", "khat") == "khat" and item.get("en"):     # the old-letter design (engine/khat.py)
+        from khat import build_html as khat_html
+        return khat_html(item, poet, cfg, fmt, extra_hold)
     art = pick_art(item)
     theme = "tasveer" if art else MOOD_THEME.get(item["mood"], "kagaz")
     seed = item.get("seed", item["id"])        # a recycled post gets a new seed, so a new look

@@ -23,13 +23,16 @@ data/shayari.json        the content library (103 classic pieces from 14 poets)
 config.json              page name, handle, hashtag, post time (18:00), platforms, Stories on/off, audio name
 PROFILE-TEXT.md          names, bios and descriptions for Instagram, Facebook and YouTube (paste once)
 engine/main.py           run | batch | status | check
-engine/templates.py      the visual designs
+engine/khat.py           the old-letter design ("In English we say… But in Urdu…")
+engine/templates.py      the earlier designs, and picks which design to use
 engine/music.py          the music generator
 engine/captions.py       captions, hashtags, YouTube titles
 engine/publishers.py     Instagram / Facebook / YouTube upload code
 engine/insights.py       learns from Instagram saves/shares every week and tunes what gets posted next
 engine/brand.py          makes profile picture, YouTube banner, Facebook cover from your painting
 assets/art/              your paintings + art.json (which moods use which painting)
+assets/khat/             paper and pencil-sketch pictures for the letter design
+tools/make_khat_assets.py  remakes assets/khat from your painting (laptop only)
 voice/                   optional: your own recitation, named <id>.m4a
 state/posted.json        what has been posted (the bot updates it)
 .github/workflows/       daily.yml (auto post) and youtube-batch.yml (weekly YouTube pack)
@@ -103,6 +106,15 @@ To test: Actions → *Daily shayari post* → *Run workflow* (dry_run off). With
 **Later, optional:** if Google approves a compliance audit for your own API project, add `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, a repository variable `YT_API_AUDITED=true`, and set `"youtube_mode": "api"`.
 
 ---
+
+## The design (old letter, "In English we say… But in Urdu…")
+
+Every post is an old letter on aged paper: a plain English line people say every day, then the classic sher that says it better, with the poet's name. The English line is on screen from the first frame (the hook), the sher appears word by word, and the whole card stays up for reading. Kabir, Rahim and Tulsi say "But in Hindi:".
+
+- The English lines live in `data/shayari.json` as `"en"` for every piece. Add one when you add a new shayari.
+- Romantic moods show the couple, waiting/sad moods one figure and the moon, wisdom posts the moon and flowers.
+- The paper and the pencil-sketch pictures are in `assets/khat/`, cut from your painting by `tools/make_khat_assets.py` (run it on a laptop only if you change the painting: `pip install opencv-python-headless numpy`, then `python tools/make_khat_assets.py`).
+- To go back to the earlier coloured designs, set `"style": "classic"` in `config.json`.
 
 ## Your paintings (assets/art)
 

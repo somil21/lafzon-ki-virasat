@@ -2,6 +2,7 @@
   "page_name": "Lafzon Ki Virasat",
   "page_name_hi": "लफ़्ज़ों की विरासत",
   "handle": "@lafzon.ki.virasat",
+  "style": "khat",
   "brand_hashtag": "lafzonkivirasat",
   "tagline": "Ghalib se Kabir tak · Roz ek sher, matlab ke saath",
   "schedule_line": "Har shaam 6 baje",
@@ -36,6 +37,7 @@
   "youtube_privacy": "public",
   "youtube_category_id": "22",
   "_notes": {
+    "style": "khat = old-letter design: In English we say / But in Urdu. classic = the earlier coloured designs.",
     "cta_on_video": "auto = a 'send this to...' line that fits the mood (engine/hooks.py). Any other text is shown as written.",
     "auto_reply": "true = thank people, point to the book and note poet requests on our own Instagram Reels. false = off.",
     "shop": "Paste the book's Topmate link in shop.url. From the next post on, captions sell the book by themselves. Empty = no selling.",
