@@ -74,5 +74,29 @@ n = website.build(R, tmp / "site"); assert n >= 5
 import re
 for f in (tmp / "site").rglob("*.html"):
     for h in re.findall(r"href='(/[^']*)'", f.read_text()):
-        t = tmp / "site" / h.strip("/"); assert t.is_file() or (t / "index.html").is_file(), (f, h)
-shutil.rmtree(tmp); print("all checks passed")
+        h = h.removeprefix(website.urlparse(cfg.get("site_url", "")).path); t = tmp / "site" / h.strip("/"); assert t.is_file() or (t / "index.html").is_file(), (f, h)
+
+# lunchtime cards: once a day, inside the window, every feeling before any repeat
+import cards
+on2 = {**cfg, "cards": {"enabled": True, "time_ist": "12:30"}}
+assert [cards.due(at(28, h, 45), [], on2)[0] for h in (11, 12, 13, 16, 17)] == [False, True, True, False, False]
+assert not cards.due(at(28, 13, 45), [post(at(28, 12, 40)) | {"key": "x"}], on2)[0]
+assert cards.due(at(29, 12, 40), [post(at(28, 12, 40)) | {"key": "x"}], on2)[0]
+done = []; allsets = cards.sets(data["items"]); byid = {i["id"]: i for i in data["items"]}
+for _ in range(len(allsets) + 1): done.append(cards.choose(data["items"], done))
+assert len({d["key"] for d in done[:-1]}) == len(allsets) and done[-1]["key"] == done[0]["key"]
+for n, s2 in enumerate(allsets):
+    assert 3 <= len(s2["ids"]) <= 4 and len(cards.caption(s2, byid, data["poets"], cfg, n, "instagram")) <= 2200
+# Reels: short; a refused song must never stop the post
+import khat, publishers, songs
+for it in data["items"]:
+    assert 7 <= khat.timeline(it)["end"] <= 8.5 and khat.timeline(it)["cta"] < khat.timeline(it)["end"] - 2 and songs.pick(it, cfg)
+tried = []
+def fake(video, params, what, log=print):
+    tried.append(params)
+    if "audio_configuration" in params: raise publishers.PublishError("no")
+    return "ok"
+publishers._ig_container = fake
+assert publishers.instagram_prepare(None, "c", 1, log=lambda *_: 0, audio_name="a", song="1", collaborators=["x"]) == "ok"
+assert len(tried) == 2 and "audio_name" not in tried[0] and tried[1]["audio_name"] == "a" and "collaborators" not in tried[1]
+print(len(allsets), "card sets"); shutil.rmtree(tmp); print("all checks passed")

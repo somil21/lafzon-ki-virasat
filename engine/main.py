@@ -25,6 +25,7 @@ import insights                      # noqa: E402
 import publishers                    # noqa: E402
 import replies                       # noqa: E402
 import shop                          # noqa: E402
+import songs                         # noqa: E402
 from render import render_item       # noqa: E402
 from templates import MOOD_THEME, ROOT  # noqa: E402
 
@@ -172,11 +173,13 @@ def cmd_run(args):
 
         # 1) upload and process everything ahead of time
         prepared, ok, failed = {}, 0, False
+        song = songs.pick(item, cfg)
         for job in jobs:
             try:
                 if job == "instagram":
                     prepared[job] = publishers.instagram_prepare(video, cap["instagram"], media["thumb_offset_ms"],
-                                                                 audio_name=audio, ai_label=ai_label)
+                                                                 audio_name=audio, ai_label=ai_label, song=song,
+                                                                 collaborators=cfg.get("collaborators"))
                 elif job == "instagram_story":
                     prepared[job] = publishers.instagram_story_prepare(video, ai_label=ai_label)
                 elif job == "youtube" and yt_mode == "make":

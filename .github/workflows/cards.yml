@@ -1,0 +1,82 @@
+name: Lunchtime cards
+
+# One swipe post a day (3-4 sher for one feeling), on Instagram and Facebook.
+# clock.yml starts this every hour; engine/cards.py lets one a day through, 12:30-4:30 PM IST.
+on:
+  workflow_dispatch:
+    inputs:
+      from_clock:
+        description: "Used by clock.yml: post only if today's cards are due"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Draw the cards only, do not post"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cards
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Is it time?
+        id: gate
+        env:
+          BY_HAND: ${{ inputs.from_clock != true }}
+        run: python3 engine/cards.py --gate
+      - uses: actions/setup-python@v7
+        if: steps.gate.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Draw the cards
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium
+          python engine/cards.py --render
+      - uses: actions/upload-artifact@v7
+        if: steps.gate.outputs.go == 'true'
+        with:
+          name: cards-${{ github.run_number }}
+          path: out/cards/*.jpg
+          retention-days: 30
+      - name: Put the pictures where Instagram can fetch them, and post
+        if: steps.gate.outputs.go == 'true' && inputs.dry_run != true
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # the "cards" branch only ever holds today's pictures, so the repo doesn't grow
+          tmp=$(mktemp -d); cp out/cards/*.jpg "$tmp"/; cd "$tmp"
+          git init -q -b cards; git config user.name shayari-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "today's cards"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" cards
+          export CARD_BASE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)"
+          cd "$GITHUB_WORKSPACE"; sleep 5
+          python engine/cards.py --publish
+      - name: Save what was posted
+        if: always() && steps.gate.outputs.go == 'true' && inputs.dry_run != true
+        run: |
+          git config user.name "shayari-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/
+          git diff --cached --quiet && exit 0
+          git commit -m "cards $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

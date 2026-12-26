@@ -181,7 +181,7 @@ python engine/main.py status
 | `clock.yml` | Starts the daily post and the replies every hour. It needs the environment `every-hour` with a 60-minute wait timer. If it ever stops: Actions → Hourly clock → Run workflow. |
 | `shop` in `config.json` | Paste the book's Topmate link in `url`. From the next post, captions sell the book, and every third Reel ends on it. Empty = no selling. |
 | `engine/growth.py` | Saves followers and Reel numbers to `state/growth.json` once a day. |
-| `engine/website.py` | Builds a free website in `site/`. On Cloudflare Pages: build command `python3 engine/website.py`, output folder `site`. Put its address in `site_url`. |
+| `engine/website.py` | Builds a free website in `site/`. `site.yml` puts it on GitHub Pages after every post. One-time switch: repo Settings > Pages > Source > **GitHub Actions**. |
 
 Check everything without posting: `python3 tests/test_money.py`
 
@@ -192,3 +192,17 @@ Check everything without posting: `python3 tests/test_money.py`
 It needs one more permission on the Meta token: `instagram_manage_comments`. Make the token as in step 3 with that box ticked too, and replace the `META_PAGE_TOKEN` secret. Until then it does nothing.
 
 Switch off: `auto_reply` → `"instagram": false` in `config.json`. Test: `python3 tests/test_replies.py`
+
+## Reach update (27 Dec 2026)
+
+Why: the first 8 Reels were watched for 2-4.5 seconds of 14, and 40-80% of people skipped them.
+
+| Part | What it does | Switch in `config.json` |
+|---|---|---|
+| Short Reels | 7-8.5 s, bigger first line, whole sher up in about 3 s | `timeline()` in `engine/khat.py` |
+| Library songs | Instagram Reels play a song Meta clears for this (`engine/songs.py`). Facebook, YouTube and Stories keep our tanpura | `songs` |
+| Collab invite | Each Reel and card post invites these accounts. It shows on their profile only after they tap Accept | `collaborators` |
+| Lunchtime cards | `cards.yml`: 3-4 sher for one feeling, 12:30-4:30 PM IST, Instagram and Facebook | `cards` |
+| Numbers | Actions > **Stats report** > Run workflow (read-only) | - |
+
+If Instagram refuses a song or an invite, the post still goes up without it.

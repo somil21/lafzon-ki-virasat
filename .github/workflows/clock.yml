@@ -35,6 +35,9 @@ jobs:
       - name: Start tonight's post if it is time
         continue-on-error: true
         run: gh workflow run daily.yml --ref main -f from_clock=true
+      - name: Start the lunchtime cards if it is time
+        continue-on-error: true
+        run: gh workflow run cards.yml --ref main -f from_clock=true
       - name: Start comment replies (7 AM to midnight IST)
         continue-on-error: true
         run: |

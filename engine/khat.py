@@ -84,22 +84,19 @@ def paper_for(item: dict, rng) -> str:
 
 
 def timeline(item: dict, fmt: str = "reel", extra_hold: float = 0.0) -> dict:
-    step = 0.13
-    en_n = len(item["en"].split())
-    en = 0.0                                               # the hook is readable from the very first frame
-    lab2 = max(1.4, 0.19 * en_n + 0.35)                    # time to read it, then the reveal
-    m1 = lab2 + 0.45
-    m1_end = m1 + len(item["roman"][0].split()) * step + 0.35
-    m2 = m1_end + 0.3
-    m2_end = m2 + len(item["roman"][1].split()) * step + 0.35
-    sig = m2_end + 0.15
-    full = sig + 0.7                                       # whole card on screen
-    read = max(3.4, (len(" ".join(item["roman"])) + len(item["en"])) / 24) + extra_hold
+    """Quick on purpose. Dec 2026 numbers: people left 14-second Reels after 2-4 seconds. The whole
+    card is up in about 3 seconds and the Reel ends at 7-8.5, so it gets finished and loops."""
     if fmt == "post":                                      # slide 1 = card, slide 2 = meaning
-        return dict(step=step, en=0.0, lab2=0.0, m1=0.0, m2=0.0, sig=0.0, sher_out=1.0, out=1.1,
-                    matlab=1.3, end=2.6)
-    return dict(step=step, en=en, lab2=lab2, l1=m1, m1=m1, m2=m2, sig=sig, cta=round(full + 0.9, 2), sher_out=round(full + 0.2, 2),
-                end=round(full + read, 2))
+        return dict(step=0.05, en=0.0, lab2=0.0, m1=0.0, m2=0.0, sig=0.0, sher_out=1.0, out=1.1, matlab=1.3, end=2.6)
+    step = 0.055
+    lab2 = 0.75
+    m1 = 1.05
+    m2 = m1 + len(item["roman"][0].split()) * step + 0.3
+    sig = m2 + len(item["roman"][1].split()) * step + 0.3
+    full = sig + 0.45                                      # whole card on screen
+    end = min(8.5, max(7.0, full + 4.0)) + extra_hold
+    return dict(step=step, en=0.0, lab2=lab2, l1=m1, m1=m1, m2=m2, sig=sig, cta=round(full + 0.2, 2),
+                sher_out=round(full + 0.1, 2), end=round(end, 2))
 
 
 def _words(text: str, start: float, step: float, instant: bool) -> str:
@@ -137,7 +134,7 @@ html,body{margin:0;width:var(--W);height:var(--H);overflow:hidden;background:#2a
 @keyframes figin{from{opacity:.0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .text{position:absolute;left:var(--x);width:var(--tw);top:var(--top);color:var(--ink);font-family:'EBG',serif}
 .lab{font-weight:400;font-size:calc(var(--labS)*var(--k));color:var(--soft);margin:0 0 .28em;letter-spacing:.2px}
-.en{font-weight:500;font-size:calc(var(--bodyS)*var(--k));line-height:1.26;text-wrap:balance}
+.en{font-weight:600;font-size:calc(var(--enS)*var(--k));line-height:1.16;text-wrap:balance}
 .gap{height:calc(var(--gapS)*var(--k))}
 .m{font-weight:500;font-size:calc(var(--bodyS)*var(--k));line-height:1.3;text-wrap:balance}
 .m + .m{margin-top:.16em}
@@ -192,8 +189,8 @@ def build_html(item: dict, poet: dict, cfg: dict, fmt: str = "reel", extra_hold:
     tl = timeline(item, fmt, extra_hold)
     instant = fmt == "post"
     lang = "Hindi" if item["poet"] in HINDI_POETS else "Urdu"
-    sizes = dict(reel=dict(labS="54px", bodyS="64px", gapS="62px", sigS="50px", hS="34px"),
-                 post=dict(labS="46px", bodyS="56px", gapS="46px", sigS="44px", hS="30px"))[fmt]
+    sizes = dict(reel=dict(enS="88px", labS="54px", bodyS="64px", gapS="62px", sigS="50px", hS="34px"),
+                 post=dict(enS="68px", labS="46px", bodyS="56px", gapS="46px", sigS="44px", hS="30px"))[fmt]
 
     def d(key):  # animation delay, or 0 for still images
         return 0.0 if instant else tl[key]

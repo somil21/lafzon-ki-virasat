@@ -79,14 +79,28 @@ def _ig_container(video: Path, params: dict, what: str, log=print) -> str:
 
 
 def instagram_prepare(video: Path, caption: str, thumb_offset_ms: int, log=print,
-                      audio_name: str | None = None, ai_label: bool = False) -> str:
-    """Reel: caption, hashtags, cover frame, and a name for its original audio."""
+                      audio_name: str | None = None, ai_label: bool = False, song: str | None = None,
+                      collaborators: list[str] | None = None) -> str:
+    """Reel: caption, hashtags, cover frame, a song from Instagram's own library, and an invite to
+    show the Reel on a second profile too. If Instagram refuses the song or the invite, the Reel
+    goes up without them: extras must never cost us the day's post."""
     params = {"media_type": "REELS", "caption": caption, "share_to_feed": "true",
               "thumb_offset": str(thumb_offset_ms)}
     if audio_name:
         params["audio_name"] = audio_name[:100]          # Instagram lets this be set once, at creation
     if ai_label:
         params["is_ai_generated"] = "true"               # adds Instagram's "AI info" label
+    extra = {}
+    if collaborators:
+        extra["collaborators"] = json.dumps(collaborators[:3])
+    if song:
+        extra["audio_configuration"] = json.dumps({"audio_id": song, "audio_volume": 100, "video_volume": 1})
+    if extra:
+        try:
+            with_song = {k: v for k, v in params.items() if not (song and k == "audio_name")}
+            return _ig_container(video, {**with_song, **extra}, "reel", log)
+        except (PublishError, requests.RequestException) as e:
+            log(f"  song/collab refused, posting without them: {e}")
     return _ig_container(video, params, "reel", log)
 
 
@@ -104,6 +118,46 @@ def instagram_publish(container: str) -> str:
     pub = _check(requests.post(f"{GRAPH}/{ig_id}/media_publish", data={"creation_id": container, "access_token": token},
                                timeout=TIMEOUT), "Instagram publish")
     return pub["id"]
+
+
+def instagram_carousel_prepare(image_urls: list[str], caption: str, ai_label: bool = False,
+                               collaborators: list[str] | None = None, log=print) -> str:
+    """Swipe post. Instagram fetches the pictures itself, so they need public links."""
+    token, ig_id = os.environ["META_PAGE_TOKEN"], os.environ["IG_USER_ID"]
+
+    def ready(container: str) -> str:
+        for _ in range(30):
+            st = _check(requests.get(f"{GRAPH}/{container}", params={"fields": "status_code,status", "access_token": token},
+                                     timeout=TIMEOUT), "Instagram cards status")
+            if st.get("status_code") == "FINISHED":
+                return container
+            if st.get("status_code") in ("ERROR", "EXPIRED"):
+                raise PublishError(f"Instagram cards: {st.get('status')}")
+            time.sleep(5)
+        raise PublishError("Instagram cards timed out")
+
+    kids = [ready(_check(requests.post(f"{GRAPH}/{ig_id}/media", data={"image_url": u, "is_carousel_item": "true",
+                                                                         "access_token": token}, timeout=TIMEOUT), "Instagram card")["id"])
+            for u in image_urls]
+    base = {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption, "access_token": token}
+    if ai_label:
+        base["is_ai_generated"] = "true"
+    if collaborators:
+        try:
+            return ready(_check(requests.post(f"{GRAPH}/{ig_id}/media", data={**base, "collaborators": json.dumps(collaborators[:3])},
+                                              timeout=TIMEOUT), "Instagram carousel")["id"])
+        except PublishError as e:
+            log(f"  collab refused, posting without it: {e}")
+    return ready(_check(requests.post(f"{GRAPH}/{ig_id}/media", data=base, timeout=TIMEOUT), "Instagram carousel")["id"])
+
+
+def facebook_photos(images: list[Path], message: str) -> str:
+    token, page = os.environ["META_PAGE_TOKEN"], os.environ["FB_PAGE_ID"]
+    ids = [_check(requests.post(f"{GRAPH}/{page}/photos", data={"published": "false", "access_token": token},
+                                files={"source": (p.name, p.read_bytes(), "image/jpeg")}, timeout=300), "Facebook photo")["id"] for p in images]
+    data = {"message": message, "access_token": token}
+    data.update({f"attached_media[{i}]": json.dumps({"media_fbid": x}) for i, x in enumerate(ids)})
+    return _check(requests.post(f"{GRAPH}/{page}/feed", data=data, timeout=TIMEOUT), "Facebook post")["id"]
 
 
 def instagram_reel(video: Path, caption: str, thumb_offset_ms: int, log=print) -> str:

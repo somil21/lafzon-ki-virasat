@@ -2,7 +2,7 @@
 
   python3 engine/website.py
 
-Cloudflare Pages runs this after every push. The bot pushes once a day after posting, so
+site.yml runs this after every post and puts it on GitHub Pages (free), so
 each evening's sher becomes a new page on Google by itself. Only shayari that have been
 posted are on the site; the complete set is the book."""
 from __future__ import annotations
@@ -12,6 +12,7 @@ import json
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import urlparse
 
 import shop
 
@@ -120,6 +121,11 @@ def build(root: Path = ROOT, out: Path = OUT) -> int:
     if base:
         (out / "sitemap.xml").write_text("<?xml version='1.0' encoding='UTF-8'?><urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>"
                                          + "".join(f"<url><loc>{base}{p}</loc></url>" for p in paths) + "</urlset>")
+    prefix = urlparse(base).path                          # e.g. /lafzon-ki-virasat on GitHub Pages
+    if prefix:
+        for f in [*out.rglob("*.html"), out / "s.css"]:
+            t = f.read_text(encoding="utf-8")
+            f.write_text(t.replace("href='/", f"href='{prefix}/").replace("url(/", f"url({prefix}/"), encoding="utf-8")
     (out / "robots.txt").write_text("User-agent: *\nAllow: /\n" + (f"Sitemap: {base}/sitemap.xml\n" if base else ""))
     return len(paths)
 

@@ -1,0 +1,42 @@
+name: Website
+
+# Rebuilds the free website after every post, so each evening's sher gets its own page on Google.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Daily shayari post"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: python3 engine/website.py
+      - name: Is GitHub Pages switched on? (Settings > Pages > Source > GitHub Actions)
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then echo "on=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Website is ready but Pages is off, so nothing was published."; fi
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.pages.outputs.on == 'true'
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        if: steps.pages.outputs.on == 'true'

@@ -18,6 +18,14 @@
     "instagram": true,
     "facebook": true
   },
+  "songs": true,
+  "collaborators": [
+    "somil_saxena_100"
+  ],
+  "cards": {
+    "enabled": true,
+    "time_ist": "12:30"
+  },
   "auto_reply": {
     "instagram": true
   },
@@ -28,7 +36,7 @@
     "short": "topmate.io/lafzonkivirasat",
     "bio_link": false
   },
-  "site_url": "",
+  "site_url": "https://somil21.github.io/lafzon-ki-virasat",
   "audio_name": "{raga} tanpura · {page_name}",
   "label_ai_art": true,
   "smart_queue": true,
@@ -41,7 +49,10 @@
     "cta_on_video": "auto = a 'send this to...' line that fits the mood (engine/hooks.py). Any other text is shown as written.",
     "auto_reply": "true = thank people, point to the book and note poet requests on our own Instagram Reels. false = off.",
     "shop": "Paste the book's Topmate link in shop.url. From the next post on, captions sell the book by themselves. Empty = no selling.",
-    "site_url": "Address of the free website once it is on Cloudflare Pages, e.g. https://lafzon.pages.dev",
+    "site_url": "Address of the free website (GitHub Pages, rebuilt by site.yml after every post).",
+    "songs": "true = Instagram Reels play a song from Instagram's own library (engine/songs.py). false = our own tanpura.",
+    "collaborators": "Each post invites these Instagram accounts as co-author. It shows on their profile only if they tap Accept. Empty list = off.",
+    "cards": "A swipe post of 3-4 sher for one feeling, once a day around time_ist (engine/cards.py).",
     "post_time_ist": "Posts go live at this time (24-hour, India time). The workflow starts ~1 hour earlier to render and upload.",
     "youtube_mode": "\"make\" = free automatic upload through Make.com (see README). \"api\" = direct upload, only after Google approves your API audit.",
     "stories": "Each day the Reel also goes up as a Story on Instagram and Facebook at the same time. YouTube has no Stories.",
