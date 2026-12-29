@@ -38,5 +38,21 @@ jobs:
         if: steps.pages.outputs.on == 'true'
         with:
           path: site
+      # GitHub sometimes needs a moment before it can find the upload (29 Dec: "No artifacts named
+      # github-pages"), so wait first, and try again twice before calling it a failure.
+      - if: steps.pages.outputs.on == 'true'
+        run: sleep 20
       - uses: actions/deploy-pages@v4
+        id: try1
         if: steps.pages.outputs.on == 'true'
+        continue-on-error: true
+      - if: steps.try1.outcome == 'failure'
+        run: sleep 60
+      - uses: actions/deploy-pages@v4
+        id: try2
+        if: steps.try1.outcome == 'failure'
+        continue-on-error: true
+      - if: steps.try2.outcome == 'failure'
+        run: sleep 120
+      - uses: actions/deploy-pages@v4
+        if: steps.try2.outcome == 'failure'
